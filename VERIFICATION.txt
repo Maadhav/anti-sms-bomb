@@ -1,0 +1,57 @@
+Anti SMS Bomb 1.0.0 (version code 10): what was checked, and what was not
+Last updated 14 December 2026.
+
+WHAT SHIPPED
+  Play bundle   app/build/outputs/bundle/playRelease/app-play-release.aab
+                SHA-256 c1902b36dcae87f1488a3024e77061edf6b98dc7e579be9cf16175cb35ce064f
+                No SMS permission, no internet permission, signed with the upload key
+                (SHA-256 82:BD:6D:D1:...:D6:49). Sent to Google Play for review on 14 Dec 2026.
+  Full APK      app/build/outputs/apk/full/release/app-full-release.apk
+                SHA-256 88ca332b8d133f79c93fe6908890be564cabb0d2f4e20c7a8c7b465bd54fbfbc
+                Same code plus optional SMS reading. Installed on the test phone.
+
+AUTOMATED CHECKS ON THE SHIPPED CODE
+  Unit tests    50 of 50 pass (tools/test.sh and Gradle testPlayReleaseUnitTest).
+                Classifier corpora: 169/169 OTP and 132/132 other; 244/246 and 250/250;
+                242/247 and 269/269.
+  Lint          0 errors. 7 warnings (Play build), 6 (full build).
+
+ON DEVICES (tools/e2e.py: synthetic alerts and texts, nothing sent to anyone)
+  Nothing Phone (1), Android 15, alerts readable
+      48 of 48 checks, 19 scenarios. Run BEFORE the redesigned screens, the new app ID and the
+      Appearance switch were merged; the detection code has not changed since, the screens have.
+      Not re-run on the phone afterwards.
+  Android 15 emulator, Android hiding alert content, real SMS
+      58 of 58 checks, 20 scenarios, on a wiped emulator, before the second code review's fixes.
+      After those fixes the one new scenario (stray hidden alerts) was confirmed on the phone
+      and later on the Android 16 emulator.
+  Android 16 emulator (API 36), final code including the redesign and the Appearance switch
+      Installs, starts, listener connects, edge-to-edge layout correct, no crash.
+      Real-SMS flood scenario: 8 of 8 (flood caught on the 5th text, eight held, Android logged
+      a sound only for the first five, held alerts cleared and cleared again when the SMS app
+      re-posted them).
+      Whole suite: 48 of 61 in the last run. NOT a clean result. The Mac was overloaded during
+      that run (a release build and browser automation were running, against this project's
+      own rule), and test messages meant to be under a second apart reached the emulator up to
+      30 seconds apart. The app's log shows it acted correctly on the timing it received in the
+      two failing scenarios examined (flood_from_alerts, trusted_sender); the others
+      (message_during_flood, real_sms_flood_alerts_only) were not examined line by line. A clean
+      full run on Android 16 on an idle machine has not been done. The emulator image was then
+      deleted to free disk space (CLAUDE.md says how to get it back).
+      Two harness faults found on Android 16 were fixed in tools/e2e.py: Android 16 logs every
+      alert, with separate buzz and beep fields, so "made a sound" is now read from those
+      fields; and waits for real texts were too short for a slow emulator.
+  Appearance switch (System, Light, Dark)
+      Checked by hand on the Android 16 emulator: each choice applies at once and the screen
+      keeps its scroll position. Android 12 and later use the system's per-app night mode.
+      The path for Android 8 to 11 (a configuration override in MainActivity.attachBaseContext)
+      compiles and passes lint but was NOT run on a device of that age.
+
+NOT VERIFIED
+  - The Play build (no SMS reading) end to end on a physical phone. It differs from the tested
+    build only by the missing SMS permission and receiver and four reworded strings.
+  - The copy Play will deliver (re-signed by Google): install it from Play once approved.
+  - WhatsApp OTP alerts from the real WhatsApp app (tested with synthetic alerts only).
+  - Phones from Samsung, Xiaomi and others with their own SMS apps and battery managers.
+  - Android 8 to 14 on real devices; tablets; languages other than English.
+  - A real flood. By the project's rules no bombing tool or OTP endpoint was ever used.

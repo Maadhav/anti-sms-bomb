@@ -1,0 +1,6 @@
+First release.
+
+• Detects floods of OTP messages and silences them while they last.
+• Clears the flood's alerts from the notification shade.
+• Practice flood, three sensitivity levels, 10-minute pause.
+• Works beside your SMS app and WhatsApp. No internet access.

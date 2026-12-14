@@ -1,0 +1,109 @@
+# Anti SMS Bomb: handoff
+
+Android app (framework-only Java, no AndroidX, no Gradle needed) that detects OTP floods ("SMS
+bombing") and silences and clears them while running beside the phone's own SMS app and WhatsApp.
+Version 1.0.0 is a full rebuild of the 0.x prototypes. Read `README.md` for what it does and
+`PRODUCT-DIRECTION.md` for why it is built this way; `VERIFICATION.txt` records what was tested.
+
+## Hard rules
+
+- Never test with real bombing tools, never call any service's OTP endpoint, never send messages
+  to other people. Use `tools/e2e.py` (synthetic alerts and texts) or the emulator's `adb emu sms send`.
+- The app must never delete, block or store message text. No internet permission.
+- Do not read around Android's hiding of OTP alert content (for example via `tickerText`). A
+  hidden alert is treated as hidden.
+- The app's ID is `io.codedecoders.antismsbomb` (chosen by the owner on 2026-12-14 for Google
+  Play; permanent once uploaded). The Java package stays `dev.quietguard`, so components are
+  addressed as `io.codedecoders.antismsbomb/dev.quietguard.GuardService`. Do not rename either:
+  the ID is the app's identity on Play, and the listener's class name is what a user's
+  notification-access grant is tied to.
+- The repository is public. Never commit account IDs, device addresses, signing material or the
+  maintainer's private notes (`store/PUBLISHING.md`, `store/submission/`, `marketing/` are ignored
+  by git for that reason).
+- The default-SMS-app mode of 0.4.0 was removed on purpose (it would have dropped every incoming
+  text). Do not bring it back as a partial inbox; see PRODUCT-DIRECTION.md.
+
+## Build and test
+
+```sh
+tools/test.sh                      # 50 JUnit tests on the pure core, plain javac
+tools/lint.sh                      # Android lint without Gradle (0 errors expected)
+python3 build-local.py             # tests + artifacts/Anti-SMS-Bomb-v<version>.apk
+python3 build-local.py --debug     # debuggable, with adb test hooks (app/src/debug)
+python3 build-local.py --play      # no SMS permission or receiver at all
+ANDROID_SERIAL=<device> python3 tools/e2e.py [--audible] [scenario ...]
+tools/dev.sh build|shot FILE|texts|send ACTION [extras]|state
+```
+
+- Toolchain lives in `~/.cache/quietguard-build` (JDK 17, SDK 35 build-tools, platform-tools,
+  emulator, an Android 15 Google APIs image, JUnit jars, debug keystore).
+- Version, SDK levels and the app ID are read from `app/build.gradle`. Target and compile SDK are
+  36 (Play's requirement for new apps since 2026-08-31).
+- Gradle works too and is what store releases use (needs `JAVA_HOME` and `ANDROID_HOME` pointing
+  into the toolchain folder): `./gradlew :app:bundlePlayRelease` for Play (no SMS reading; wording
+  overrides in `app/src/play/res`), `:app:assembleFullRelease` for the full app. Release builds
+  are signed with the upload key named in `~/.config/anti-sms-bomb/signing.properties`.
+  The listing text, privacy policy and data-safety answers are in `store/`; store graphics and
+  the copies F-Droid reads are in `fastlane/metadata/`. The maintainer's release notes
+  (`store/PUBLISHING.md`) are kept out of the repository.
+- Emulator: `tools/emulator.sh fresh` wipes and boots AVD `asb36` (Android 16), installs the debug
+  build and grants what the tests need. If the system image and the emulator are not on disk, get
+  them with:
+  `sdkmanager "emulator" "system-images;android-36;google_apis;arm64-v8a"` then
+  `avdmanager create avd -n asb36 -k "system-images;android-36;google_apis;arm64-v8a" -d pixel_6`
+  and set `disk.dataPartition.size=2G` in the AVD's config.ini. Emulator images hide OTP alert
+  content the way real Pixels do, so that is where the hidden-content path and real SMS are tested.
+  Do not run builds or other heavy jobs while a suite runs: the scenarios are timing-sensitive.
+  With two devices attached set `ANDROID_SERIAL`.
+- The e2e script grants the app the adb-only app-op `RECEIVE_SENSITIVE_NOTIFICATIONS` for most
+  scenarios and restores the default afterwards. The op only takes effect when the listener
+  rebinds, so the script restarts the app's process.
+
+## How it works (where to look)
+
+- `core/BurstEngine`: the rule. `core/OtpClassifier`: is this text an OTP (regex tiers; three
+  labelled corpora in `app/src/test/resources`). `core/Sender`: DLT header to name and key.
+- `Guard`: the orchestrator, main thread only. Inputs: `GuardService` (alerts) and `SmsReceiver`
+  (texts, optional permission). Read its class comment first.
+- Things learned on real devices that the code depends on:
+  - Google Messages re-posts the alert of every unread conversation whenever a new text arrives,
+    including alerts this app cleared. Alerts are therefore identified by key + message time,
+    remembered in the `known_alert` table, and a flood's alerts are cleared again when they return.
+  - Its alerts can arrive seconds late and out of order, so a text is matched to its alert by the
+    message time the alert carries (`Notification.when`), never by arrival order.
+  - Android's sensitive-content hiding covers most messages with a number in them, and it
+    re-posts an alert when it hides it. Hidden alerts not confirmed by a text are weak evidence:
+    `BurstEngine` judges readable OTPs by `Settings.rule` and everything together by the stricter
+    `Settings.blindRule`.
+  - A listener cannot cancel a snoozed notification, so snoozing held alerts is not an option:
+    they would all come back, with sound, when the snooze ran out.
+  - After the app's process is killed Android can take from one second to over a minute to
+    reconnect the listener (the delay grows with repeated kills). Alerts posted in that gap are
+    treated as old when it reconnects.
+  - Android shows at most 50 notifications per app and sheds updates above about 5 a second.
+    Past that the SMS app's new alerts are dropped by the system and the listener never sees them;
+    texts (with SMS access) still arrive. The emulator hits this after a few real-SMS test runs
+    because unread conversations pile up: restart it with `-wipe-data` (the e2e script says so).
+  - `requestListenerHints(HINT_HOST_DISABLE_NOTIFICATION_EFFECTS)` does mute other apps'
+    notification sound and is dropped by Android if the process dies.
+  - Clearing an alert under 5 seconds after its post notes the app-op
+    `RAPID_CLEAR_NOTIFICATIONS_BY_LISTENER`; hence `CLEAR_DELAY_MS`.
+- UI: one activity, screens rebuilt from code (`*Screen`, `Ui`, `TapeView`, `MascotView`). An
+  earlier design (indigo and marigold, condensed type, rows and hairlines) was rejected as too
+  plain; the direction is "friendly and illustrated": an Indian palm squirrel mascot with one pose per
+  state (`Mascot.java` holds the geometry; `tools/icongen/IconGen.java` regenerates the icon
+  drawables from it), a pista green / teal / plum palette, Baloo 2 headings and Mukta text (both
+  OFL, bundled), rounded panels and pill buttons. Settings has an Appearance switch (System,
+  Light, Dark). All text is in `res/values/strings.xml`; the Play build's wording overrides are in
+  `app/src/play/res/values/strings.xml` and must be kept in step when those strings change.
+
+## Reference devices
+
+- Nothing Phone (1), Android 15, Google Messages as the SMS app. It has no notification assistant,
+  so alerts arrive readable there.
+- Emulator images (Android 15 and 16, Google APIs) hide OTP alert content and take real SMS.
+
+## Open items
+
+See "Decisions still open" in PRODUCT-DIRECTION.md. Unverified areas are listed in
+VERIFICATION.txt.

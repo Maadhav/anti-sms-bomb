@@ -1,0 +1,16 @@
+name: Something else is broken
+description: A crash, a screen that looks wrong, a setting that does not stick.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone, Android version and app version
+    validations:
+      required: true

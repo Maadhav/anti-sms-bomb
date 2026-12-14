@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+
+// The upload key for store releases lives outside the project. Point this at a properties file with
+// storeFile, storePassword, keyAlias and keyPassword; without it, release builds are left unsigned.
+def signingFile = file(System.getenv('ASB_SIGNING') ?: "${System.getProperty('user.home')}/.config/anti-sms-bomb/signing.properties")
+def signing = new Properties()
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace 'dev.quietguard'
+    compileSdk 36
+    defaultConfig {
+        // The permanent ID on Google Play. The Java package (namespace) keeps its original name.
+        applicationId 'io.codedecoders.antismsbomb'
+        minSdk 26
+        targetSdk 36
+        versionCode 10
+        versionName '1.0.0'
+    }
+    // "play" leaves SMS reading out, for a store listing that cannot declare it.
+    flavorDimensions 'store'
+    productFlavors {
+        full { dimension 'store' }
+        play { dimension 'store' }
+    }
+    signingConfigs {
+        upload {
+            if (signingFile.exists()) {
+                storeFile file(signing['storeFile'])
+                storePassword signing['storePassword']
+                keyAlias signing['keyAlias']
+                keyPassword signing['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingFile.exists()) signingConfig signingConfigs.upload
+        }
+    }
+    lint {
+        // onBackPressed is kept on purpose for Android 12 and earlier; newer versions use the callback.
+        disable 'GestureBackNavigation'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }

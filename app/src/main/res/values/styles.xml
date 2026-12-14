@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The page ground and ink, as in Ui.Palette. The window shows these for a moment before the first screen is built. -->
+    <color name="ground">#FDFAF8</color>
+    <color name="accent">#2A1A2B</color>
+    <!-- "Mor", the deep peacock teal of a held flood: the launcher icon's ground and the tint of the app's notifications. -->
+    <color name="launcher_ground">#0F5A5C</color>
+    <bool name="light_bars">true</bool>
+
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+    </style>
+</resources>

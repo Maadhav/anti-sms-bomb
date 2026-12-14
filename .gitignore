@@ -1,0 +1,23 @@
+# build output
+.gradle/
+**/build/
+local.properties
+artifacts/
+__pycache__/
+
+# editors
+.idea/
+*.iml
+.DS_Store
+
+# the maintainer's private notes: store account details, launch drafts, old design work
+store/PUBLISHING.md
+store/submission/
+marketing/
+redesign-work/
+.playwright-mcp/
+
+# signing material must never be here (it lives in ~/.config/anti-sms-bomb)
+*.jks
+*.keystore
+signing.properties

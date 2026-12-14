@@ -1,0 +1,41 @@
+name: Device report
+description: How the app behaves on your phone, good or bad.
+title: "Device: "
+labels: ["device"]
+body:
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Nothing Phone (1), Android 15
+    validations:
+      required: true
+  - type: input
+    id: smsapp
+    attributes:
+      label: SMS app
+      placeholder: Google Messages
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Where the app came from
+      options:
+        - Google Play
+        - A release from GitHub
+        - Built it myself
+    validations:
+      required: true
+  - type: textarea
+    id: practice
+    attributes:
+      label: What the practice flood did
+      description: Home, then "Run a practice flood". How many alerts made a sound, and were the held ones cleared?
+    validations:
+      required: true
+  - type: textarea
+    id: real
+    attributes:
+      label: Anything seen during a real flood
+      description: Do not include message text or codes. Never start a flood to test this.

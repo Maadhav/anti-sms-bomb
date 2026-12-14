@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anti SMS Bomb</string>
+    <string name="listener_label">Anti SMS Bomb flood protection</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="sms_app_fallback">your SMS app</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="day_and_time">%1$s, %2$s</string>
+    <string name="value_on">On</string>
+    <string name="value_off">Off</string>
+    <string name="not_installed">Not installed</string>
+
+    <plurals name="otps">
+        <item quantity="one">%d OTP</item>
+        <item quantity="other">%d OTPs</item>
+    </plurals>
+    <plurals name="senders">
+        <item quantity="one">%d sender</item>
+        <item quantity="other">%d senders</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+    <plurals name="hours">
+        <item quantity="one">%d hour</item>
+        <item quantity="other">%d hours</item>
+    </plurals>
+    <string name="span_under_minute">under a minute</string>
+    <string name="otps_from_senders">%1$s from %2$s</string>
+    <string name="flood_line">%1$s, %2$s</string>
+    <string name="held_under_minute">held in under a minute</string>
+
+    <!-- Home: the state -->
+    <string name="state_quiet">All quiet</string>
+    <string name="state_holding">Holding a flood</string>
+    <string name="state_paused">Paused</string>
+    <string name="state_off">Protection is off</string>
+    <string name="state_setup">Not protecting yet</string>
+    <string name="state_connecting">Connecting</string>
+
+    <string name="quiet_none">No OTPs in the last hour.</string>
+    <plurals name="quiet_some">
+        <item quantity="one">%d OTP in the last hour, nothing unusual.</item>
+        <item quantity="other">%d OTPs in the last hour, nothing unusual.</item>
+    </plurals>
+    <string name="watching_two">Watching %1$s and %2$s.</string>
+    <string name="watching_one">Watching %1$s.</string>
+    <string name="watching_none">Nothing is being watched. Choose what to watch in Settings.</string>
+    <string name="on_alert">On alert until %s. After a flood the app steps in earlier, at 3 OTPs from 3 senders.</string>
+    <string name="holding_detail">%s held so far.</string>
+    <string name="holding_sound_off">Notification sounds are off while OTPs keep arriving. Calls and alarms still ring.</string>
+    <string name="holding_sound_on">Sounds are back on. New OTPs are still held until 5 minutes pass without one.</string>
+    <string name="paused_until">Floods are not being held for now, so everything alerts as normal. Protection comes back at %s.</string>
+    <string name="off_detail">Floods are not being held. Every message alerts as normal.</string>
+    <string name="setup_detail">One permission to go. Anti SMS Bomb has to see message alerts before it can quieten a flood of them.</string>
+    <string name="connecting_detail">Waiting for Android to connect notification access.</string>
+
+    <string name="tape_from">%s ago</string>
+    <string name="tape_to">now</string>
+    <string name="tape_description">The last %1$s: %2$d OTPs arrived, %3$d of them held.</string>
+
+    <string name="pause">Pause for 10 minutes</string>
+    <string name="resume">Resume protection</string>
+    <string name="turn_on">Turn on protection</string>
+    <string name="see_held">See held OTPs</string>
+    <string name="stop_holding">Stop and pause for 10 minutes</string>
+    <string name="reconnect">Reconnect</string>
+
+    <!-- Setup -->
+    <string name="finish_setup">Worth switching on</string>
+    <string name="step_access_body">Lets the app see message alerts, silence them during a flood and clear them afterwards.</string>
+    <string name="step_access_action">Open notification access</string>
+    <string name="step_access_blocked">If Android says the setting is restricted: open App info, tap the three dots at the top right, choose \"Allow restricted settings\", then come back and try again.</string>
+    <string name="open_app_info">Open App info</string>
+    <string name="step_reports_title">Allow flood reports</string>
+    <string name="step_reports_body">A silent notification while a flood is being held, and a summary when it ends.</string>
+    <string name="step_reports_action">Allow notifications</string>
+    <string name="step_names_title">Read incoming texts</string>
+    <string name="step_names_body">Android 15 and later hide the content of many alerts from apps like this one. Reading texts as they arrive lets the app tell real OTPs from other messages and name who sent them. Texts are checked on this phone, never stored or sent.</string>
+    <string name="step_names_action">Allow SMS</string>
+    <string name="step_skip">Not now</string>
+    <string name="sms_in_app_info">Turn on SMS under Permissions.</string>
+
+    <!-- Home: the rest -->
+    <string name="last_flood">Last flood</string>
+    <string name="earlier_flood">The flood before this one</string>
+    <string name="no_floods">No floods yet. When one happens, what it held is listed here.</string>
+    <string name="all_floods">All floods</string>
+    <string name="practice_row">Run a practice flood</string>
+    <string name="practice_row_sub">Ten harmless alerts, to hear the app step in.</string>
+    <string name="settings">Settings</string>
+    <string name="about_row">How it works and privacy</string>
+    <!-- Short labels under the three round shortcuts on Home. -->
+    <string name="shortcut_practice">Practice flood</string>
+    <string name="shortcut_about">How it works</string>
+
+    <!-- A flood -->
+    <string name="flood_title_today">Today\'s flood</string>
+    <string name="flood_title_yesterday">Yesterday\'s flood</string>
+    <string name="flood_title_date">Flood on %s</string>
+    <string name="flood_time_range">%1$s to %2$s</string>
+    <string name="flood_time_single">At %s</string>
+    <string name="flood_ongoing">Started %s and still going</string>
+    <string name="flood_gone_title">Nothing to show</string>
+    <string name="flood_gone">This flood is no longer on record.</string>
+    <string name="held_over">held over %s</string>
+    <string name="held_so_far">held in %s so far</string>
+    <string name="held_senders">Who sent them</string>
+    <string name="flood_tape_description">%1$s held between %2$s and %3$s, one mark for each.</string>
+    <string name="held_sender_sub">%1$s, first at %2$s.</string>
+    <string name="held_sender_one">%1$s at %2$s.</string>
+    <string name="trusted_now">Always let through from now on.</string>
+    <string name="hidden_sender">Sender hidden by Android</string>
+    <string name="hidden_sender_hint">Android hides who sent an OTP from apps like this one. Allow SMS to see names in future floods.</string>
+    <string name="approximate_home">Android is hiding message content on this phone, so detection is approximate. Allow SMS in Settings to make it exact.</string>
+    <string name="approximate_note">Android is hiding message content on this phone, and the app cannot tell an OTP from any other hidden message. Until it can read texts it waits for more before stepping in: %1$d hidden alerts from %2$d senders.</string>
+    <plurals name="leftover_texts">
+        <item quantity="one">An earlier test version of this app set %d text aside on this phone. It is no longer used.</item>
+        <item quantity="other">An earlier test version of this app set %d texts aside on this phone. They are no longer used.</item>
+    </plurals>
+    <string name="leftover_delete">Delete them</string>
+    <string name="leftover_title">Delete the set-aside texts?</string>
+    <string name="leftover_confirm">They were never delivered to your SMS app, and this app can no longer restore them. This cannot be undone.</string>
+    <string name="held_note">These messages are in your SMS app and WhatsApp as usual. Anti SMS Bomb keeps only the sender and time, for 30 days.</string>
+    <string name="channel_sms">Text message</string>
+    <string name="channel_whatsapp">WhatsApp</string>
+    <string name="channel_test">Test alert</string>
+    <string name="open_app">Open %s</string>
+    <string name="trust">Always let %s through</string>
+    <string name="untrust">Stop letting %s through</string>
+    <string name="trusted_done">OTPs from %s will always alert.</string>
+    <string name="untrusted_done">OTPs from %s can be held again.</string>
+    <string name="cannot_open">That app could not be opened.</string>
+
+    <string name="history_title">Floods</string>
+    <string name="history_empty">No floods on record. When one happens, it is listed here.</string>
+    <string name="history_note">Kept on this phone for 30 days.</string>
+
+    <!-- Settings -->
+    <string name="protection">Hold OTP floods</string>
+    <string name="protection_sub">Turn off to let everything alert as normal.</string>
+    <string name="when_title">When to step in</string>
+    <string name="level_early">Early</string>
+    <string name="level_early_sub">3 OTPs from 3 senders within 5 minutes. Signing in to three services in a row can set it off.</string>
+    <string name="level_balanced">Balanced</string>
+    <string name="level_balanced_sub">5 OTPs from 4 senders within 2 minutes.</string>
+    <string name="level_heavy">Heavy floods only</string>
+    <string name="level_heavy_sub">8 OTPs from 6 senders within 1 minute.</string>
+    <string name="when_note">The OTPs that arrive before the threshold always alert as normal. A flood is over after 5 minutes without a new OTP. For a day afterwards the app uses Early, because floods tend to come back.</string>
+    <string name="during_title">During a flood</string>
+    <string name="silence_note">Notification sounds switch off for every app while flood OTPs keep arriving, and return 45 seconds after the last one. Calls and alarms always ring.</string>
+    <string name="clear_alerts">Clear held alerts</string>
+    <string name="clear_alerts_sub">Removes held OTP alerts from the notification shade once each has been shown for a few seconds. Some SMS apps bring them back while texts keep arriving; they are cleared again when the flood slows.</string>
+    <string name="watch_title">What to watch</string>
+    <string name="watch_sms">Text messages</string>
+    <string name="watch_sms_sub">Alerts from %s.</string>
+    <string name="watch_sms_none">No SMS app found on this phone.</string>
+    <string name="watch_whatsapp_sub">Including WhatsApp Business.</string>
+    <string name="names_row">Read incoming texts</string>
+    <string name="names_row_sub">Exact OTP detection and sender names.</string>
+    <string name="trusted_title">Always let through</string>
+    <string name="trusted_empty">No senders yet. Open a flood and tap a sender to add it here.</string>
+    <string name="trusted_remove">Remove</string>
+    <string name="theme_title">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="record_title">Your record</string>
+    <string name="record_note">The sender and time of each OTP are kept on this phone for 30 days. Message text and codes are never kept.</string>
+    <string name="clear_history">Delete the record</string>
+    <string name="clear_history_title">Delete the record?</string>
+    <string name="clear_history_confirm">Past floods and OTP times are removed from this phone. This cannot be undone.</string>
+    <string name="clear_history_yes">Delete</string>
+    <string name="version">Version %s</string>
+
+    <!-- How it works -->
+    <string name="about_title">How it works</string>
+    <string name="about_does_h">What it does</string>
+    <string name="about_does">When many OTP messages arrive from different senders in a short time, Anti SMS Bomb switches notification sounds off, clears the flood\'s alerts from the notification shade and lists who sent them. When the flood stops, sounds come back by themselves.</string>
+    <string name="about_cannot_h">What it cannot do</string>
+    <string name="about_cannot">It cannot stop the messages being sent or delivered: they still land in your SMS app and WhatsApp. It cannot silence the first few, because a flood only shows itself once several have arrived. While sounds are off, other apps\' notifications are silent too. Alerts may still slide in at the top of the screen for a few seconds before they are cleared, and a paired watch may still buzz. Some SMS apps bring cleared alerts back each time another text arrives, so the shade only settles once the flood slows.</string>
+    <string name="about_inbox_h">Tidying the inbox afterwards</string>
+    <string name="about_inbox">The flood\'s messages stay in your SMS app. Google Messages can remove OTPs by itself after a day: open its settings, choose Message organisation, and turn on \"Auto-delete OTPs after 24 hours\".</string>
+    <string name="about_wrong_h">When it gets it wrong</string>
+    <string name="about_wrong">It judges messages by their wording and timing, so it can mistake a busy few minutes of real sign-ins for a flood. Tap Stop on the flood notification, or Pause in the app, and everything alerts normally for 10 minutes. Senders you add to \"Always let through\" are never held, on phones where Android shows who they are.</string>
+    <string name="about_reads_h">What it reads</string>
+    <string name="about_reads">Alerts from your SMS app and WhatsApp, to spot OTPs and tell senders apart. If you allow SMS, incoming texts too: that makes detection exact on phones where Android hides alert content, and names the sender. Everything is checked on this phone.</string>
+    <string name="about_keeps_h">What it keeps</string>
+    <string name="about_keeps">The sender and time of each OTP, for 30 days. Never the message or the code. You can delete the record in Settings.</string>
+    <string name="about_shares_h">What it shares</string>
+    <string name="about_shares">Nothing. The app has no internet permission, so it cannot send anything anywhere.</string>
+    <string name="privacy_policy">Read the privacy policy</string>
+    <string name="privacy_policy_url" translatable="false">https://codedecoders.io/anti-sms-bomb/privacy</string>
+    <string name="cannot_open_link">No browser could open that page.</string>
+    <string name="about_credits">Set in Baloo 2 and Mukta, both by Ek Type, used under the SIL Open Font License.</string>
+
+    <!-- Practice flood -->
+    <string name="practice_title">Practice flood</string>
+    <string name="practice_intro">Sends 10 practice OTP alerts from this app, one a second. Nothing is sent to anyone and your real messages are not touched.</string>
+    <string name="practice_expect">With %1$s you should hear the first %2$d. After that the phone stays silent, and each held alert is cleared from the shade about 6 seconds after it arrives.</string>
+    <string name="practice_idle">Ready when you are</string>
+    <string name="practice_start">Start practice flood</string>
+    <string name="practice_again">Run it again</string>
+    <string name="practice_running">Sent %1$d of %2$d</string>
+    <string name="practice_result">%1$d let through, %2$d held</string>
+    <string name="practice_result_none">Nothing was seen</string>
+    <string name="practice_after">The first held alert still made a sound: a flood only shows itself once that message has arrived. A real flood goes the same way at this setting.</string>
+    <string name="practice_need_access">Turn on notification access first. Without it the app cannot see or silence alerts.</string>
+    <string name="practice_need_notifications">Allow notifications from this app first, so it can post the practice alerts.</string>
+    <string name="practice_real_flood">A real flood is being held right now. Try again once it has passed.</string>
+    <string name="practice_legend_alerted">Rang as normal</string>
+    <string name="practice_legend_held">Held</string>
+    <string name="practice_note">You only hear the alerts if your phone is not on silent. A practice flood is not added to your record.</string>
+    <string name="practice_notification_text">Practice OTP %s. Sent by Anti SMS Bomb, not a real code.</string>
+    <string name="practice_sender_1">Practice Bank</string>
+    <string name="practice_sender_2">Practice Shop</string>
+    <string name="practice_sender_3">Practice Cabs</string>
+    <string name="practice_sender_4">Practice Food</string>
+    <string name="practice_sender_5">Practice Pay</string>
+    <string name="practice_sender_6">Practice Travel</string>
+    <string name="practice_sender_7">Practice Mart</string>
+    <string name="practice_sender_8">Practice Mobile</string>
+    <string name="practice_sender_9">Practice Tickets</string>
+    <string name="practice_sender_10">Practice Rewards</string>
+
+    <!-- Notifications -->
+    <string name="channel_status">Flood status</string>
+    <string name="channel_status_desc">Shown silently while an OTP flood is being held, and when it ends.</string>
+    <string name="channel_practice">Practice alerts</string>
+    <string name="channel_practice_desc">The alerts a practice flood sends.</string>
+    <string name="n_holding_title">Holding an OTP flood</string>
+    <plurals name="n_holding_text">
+        <item quantity="one">%d OTP held so far. Calls still ring.</item>
+        <item quantity="other">%d OTPs held so far. Calls still ring.</item>
+    </plurals>
+    <string name="n_holding_no_access">An OTP flood is arriving, but notification access is off, so it cannot be silenced.</string>
+    <string name="n_stop">Stop and pause</string>
+    <string name="n_over_title">OTP flood over</string>
+    <string name="n_over_text">%1$s %2$s. Tap to review.</string>
+</resources>

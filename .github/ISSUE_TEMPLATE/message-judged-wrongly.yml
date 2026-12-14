@@ -1,0 +1,38 @@
+name: Message judged wrongly
+description: An OTP the app missed, or an ordinary message it treated as an OTP.
+title: "Classifier: "
+labels: ["classifier"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before pasting a message, **change every digit of the code, and any amount, name or account number**.
+        The wording and the sender ID are what matter. Never post a code you could still use.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong
+      options:
+        - It was an OTP and the app did not treat it as one
+        - It was not an OTP and the app treated it as one
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: The message, with digits and personal details changed
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: sender
+    attributes:
+      label: Sender as shown (for example JD-SWIGGY-S, or "WhatsApp")
+  - type: input
+    id: channel
+    attributes:
+      label: SMS or WhatsApp
+  - type: input
+    id: version
+    attributes:
+      label: App version (Settings, at the bottom)

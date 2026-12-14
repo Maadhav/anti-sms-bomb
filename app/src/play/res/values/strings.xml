@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wording for the build without SMS reading: nothing here may suggest allowing SMS. -->
+<resources>
+    <string name="hidden_sender_hint">Android hides who sent an OTP from apps like this one, so the app can only count it.</string>
+    <string name="approximate_home">Android is hiding message content on this phone, so detection is approximate: the app waits for more alerts before it steps in.</string>
+    <string name="approximate_note">Android is hiding message content on this phone, and the app cannot tell an OTP from any other hidden message. So it waits for more before stepping in: %1$d hidden alerts from %2$d senders.</string>
+    <string name="about_reads">Alerts from your SMS app and WhatsApp, to spot OTPs and tell senders apart. Nothing else: this version cannot read your texts. Everything is checked on this phone.</string>
+</resources>

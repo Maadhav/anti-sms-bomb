@@ -1,6 +1,3 @@
-First release.
-
-• Detects floods of OTP messages and silences them while they last.
-• Clears the flood's alerts from the notification shade.
-• Practice flood, three sensitivity levels, 10-minute pause.
-• Works beside your SMS app and WhatsApp. No internet access.
+• New: after a flood you can rate the app, send it to a friend, or email the flood's numbers to help improve detection. The report is yours to read and send; the app still has no internet access.
+• New: a first screen that asks what brings you here, so the app starts in the right place.
+• Source code link under "How it works".

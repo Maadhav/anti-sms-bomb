@@ -36,6 +36,14 @@ final class AboutScreen extends Screen {
         }
         // Google Play asks for the privacy policy to be reachable from inside the app as well.
         ui.addStart(page, ui.secondaryButton(host.getString(R.string.privacy_policy), host::openPrivacyPolicy), 20);
+
+        section(page, R.string.pass_on_h);
+        LinearLayout panel = ui.panel();
+        if (host.getResources().getBoolean(R.bool.play_build))
+            ui.rows(panel, ui.navRow(host.getString(R.string.rate_play), null, null, host::rateOnPlay));
+        ui.rows(panel, ui.navRow(host.getString(R.string.share_app), null, null, host::shareApp));
+        ui.rows(panel, ui.navRow(host.getString(R.string.source_code), host.getString(R.string.source_code_sub), null, host::openSource));
+        ui.add(page, panel, 10);
         TextView credits = ui.caption(host.getString(R.string.about_credits));
         credits.setPaddingRelative(ui.dp(4), 0, ui.dp(4), 0);
         ui.add(page, credits, 30);

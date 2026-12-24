@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- True only in the build that is published on Google Play (see app/src/play). -->
+    <bool name="play_build">false</bool>
+</resources>

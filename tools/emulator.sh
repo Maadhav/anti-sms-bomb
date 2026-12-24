@@ -21,7 +21,7 @@ case "$1" in
       [ "$("$ADB" $E shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] && break; sleep 4
     done
     sleep 8
-    "$ADB" $E install -r "$ROOT"/artifacts/Anti-SMS-Bomb-v*-debug.apk | tail -1
+    "$ADB" $E install -r "$(ls -t "$ROOT"/artifacts/Anti-SMS-Bomb-v*-debug.apk | head -1)" | tail -1
     "$ADB" $E shell "cmd notification allow_listener $APP/dev.quietguard.GuardService; \
         pm grant $APP android.permission.POST_NOTIFICATIONS; pm grant $APP android.permission.RECEIVE_SMS; \
         settings put system screen_off_timeout 1800000; input keyevent WAKEUP; wm dismiss-keyguard"

@@ -2,8 +2,6 @@ package dev.quietguard;
 
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import java.util.List;
@@ -62,17 +60,7 @@ final class HomeScreen extends Screen {
         page.setPadding(0, 0, 0, ui.dp(28));
 
         // The sky: the mascot, with the app's name over the top of it.
-        FrameLayout sky = new FrameLayout(host);
-        sky.setBackgroundColor(f.sky);
-        TextView name = ui.wordmark(host.getString(R.string.app_name), f.ink);
-        name.setPaddingRelative(ui.dp(24), ui.dp(12), ui.dp(24), 0);
-        name.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
-        float density = host.getResources().getDisplayMetrics().density;
-        sky.addView(new MascotView(host, pose, p.night, 230, Mascot.TOP)
-                .keepClear(name.getMeasuredWidth() / density, name.getMeasuredHeight() / density + 14),
-                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        sky.addView(name, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START));
-        page.addView(sky);
+        page.addView(sky(pose, ui.appName(f.ink)));
 
         // The rise the mascot sits on, which carries the words.
         LinearLayout land = ui.column();

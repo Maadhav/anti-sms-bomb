@@ -2,14 +2,17 @@
 
 Android app (framework-only Java, no AndroidX, no Gradle needed) that detects OTP floods ("SMS
 bombing") and silences and clears them while running beside the phone's own SMS app and WhatsApp.
-Version 1.0.0 is a full rebuild of the 0.x prototypes. Read `README.md` for what it does and
+Version 1.0 is a full rebuild of the 0.x prototypes. Read `README.md` for what it does and
 `PRODUCT-DIRECTION.md` for why it is built this way; `VERIFICATION.txt` records what was tested.
 
 ## Hard rules
 
 - Never test with real bombing tools, never call any service's OTP endpoint, never send messages
   to other people. Use `tools/e2e.py` (synthetic alerts and texts) or the emulator's `adb emu sms send`.
-- The app must never delete, block or store message text. No internet permission.
+- The app must never delete, block or store message text. No internet permission, no analytics.
+  The only data that reaches the developer is a report of one flood's numbers that a person chooses
+  to send from their own email app (`Report.java`). Never add message text, codes, sender names or
+  phone numbers to it, and never collect anything about a person without showing it to them first.
 - Do not read around Android's hiding of OTP alert content (for example via `tickerText`). A
   hidden alert is treated as hidden.
 - The app's ID is `io.codedecoders.antismsbomb` (chosen by the owner on 2026-12-14 for Google
@@ -94,7 +97,12 @@ tools/dev.sh build|shot FILE|texts|send ACTION [extras]|state
   state (`Mascot.java` holds the geometry; `tools/icongen/IconGen.java` regenerates the icon
   drawables from it), a pista green / teal / plum palette, Baloo 2 headings and Mukta text (both
   OFL, bundled), rounded panels and pill buttons. Settings has an Appearance switch (System,
-  Light, Dark). All text is in `res/values/strings.xml`; the Play build's wording overrides are in
+  Light, Dark). A first install opens on `WelcomeScreen`, one question about what the person wants
+  the app for; "I want to send a flood" leads to `DetourScreen`, a deliberately slow minute that ends
+  by saying the app cannot send anything (timing in `core/Detour`). People who update, or who have
+  already granted notification access, are never asked. A finished flood's screen offers a rating
+  (Play build) or a GitHub star (full build), sharing, and the emailed report. All text is in
+  `res/values/strings.xml`; the Play build's wording overrides are in
   `app/src/play/res/values/strings.xml` and must be kept in step when those strings change.
 
 ## Reference devices

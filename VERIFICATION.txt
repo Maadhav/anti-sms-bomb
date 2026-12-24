@@ -1,3 +1,33 @@
+Anti SMS Bomb 1.0.1 (version code 11): RELEASED WITHOUT BEING RUN ON ANY DEVICE
+Last updated 25 December 2026.
+
+  What shipped  Play bundle  SHA-256 6eb6648818c6493d1abfbe3a485989d3b47802b82a4be89ad3bb4dbbad357b7a
+                Full APK     SHA-256 88bcd0bff14b4b8ac12df3041392d8bff89969a776286d1ba4976ce835d3183f
+                Sent to Google Play for review on 25 Dec 2026, full rollout. No SMS permission and
+                no internet permission in the Play build, as before.
+  What changed  A first-install question screen (WelcomeScreen) and the slow detour behind its
+                third answer (DetourScreen); rate, share and "send this flood's numbers" on a
+                finished flood and under "How it works"; on Android 15 and later the navigation
+                bar area takes the colour of the bottom of the screen. Detection code is untouched.
+  Checked       60 of 60 unit tests (50 earlier ones plus Detour and FloodShape); Android lint
+                0 errors, 6 warnings (full) and 7 (play), the same warnings as 1.0.0; Gradle builds
+                of the Play bundle, full release and full debug; tools/build-local.py.
+                A second, independent read of every new and changed file looking for crashes,
+                lifecycle and layout faults found none at crash level; what it did find (system-bar
+                icon colours before Android 15, three inaccuracies in the report) was fixed.
+  Not checked   Nothing new has been seen running: no phone was connected and the emulator had
+                been removed, and the release went out without waiting for either.
+                Still to be seen on a real phone, in light and dark: a fresh install opening on the
+                question; each answer; the detour's minute, its back control and its last screen;
+                an update or a phone with access already granted skipping the question; the three
+                actions on a finished flood and the email draft; whether all three answers fit
+                without scrolling on a small phone. Also never run: Android 8 to 14, where the
+                system bars are not drawn behind and the posters end in bands of the page colour.
+  Known gaps    tools/emulator.sh grants notification access before the first launch, so it never
+                shows the question screen: test that with a clean install and no access granted.
+
+==========================================================================================
+
 Anti SMS Bomb 1.0.0 (version code 10): what was checked, and what was not
 Last updated 14 December 2026.
 

@@ -73,6 +73,9 @@ With SMS access it reads the text itself and the normal thresholds apply.
 - It keeps the sender and time of each OTP for 30 days, so you can review a flood. It never keeps
   message text or codes. The record can be deleted in Settings.
 - Message text is read in memory to decide "is this an OTP" and then dropped.
+- The one thing that can reach the developer is a report you send yourself. After a flood the app
+  can open your email app with that flood's numbers (how many OTPs, how fast, your phone model and
+  settings; never message text, codes or sender names). You read it before it goes.
 - No ads, no analytics, no account, no third-party libraries. The APK is about 440 KB.
 
 The full policy is in [`store/privacy-policy.html`](store/privacy-policy.html).

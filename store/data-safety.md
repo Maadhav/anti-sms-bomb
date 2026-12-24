@@ -9,6 +9,12 @@ The app has no internet permission, so the truthful answers are:
 | Is all of the user data collected by your app encrypted in transit? | Not asked once you answer No |
 | Do you provide a way for users to request that their data is deleted? | Not asked once you answer No |
 
+From 1.0.1 a person can email one flood's numbers to the developer. The app only opens the
+person's own email app with a draft they can read and edit; it transmits nothing itself and still
+has no INTERNET permission. Our reading is that the answer above stays **No** (Google's form is
+about data the app sends). If Google disagrees, declare "App info and performance → Diagnostics",
+collected, optional, for app functionality, and "Personal info → Email address", optional.
+
 What to say if a reviewer asks how the app handles notification content:
 
 > The app reads notifications from the default SMS app and WhatsApp on the device, through the

@@ -34,6 +34,33 @@
     <string name="flood_line">%1$s, %2$s</string>
     <string name="held_under_minute">held in under a minute</string>
 
+    <!-- The first opening: what the person wants the app for -->
+    <string name="welcome_title">What brings you here?</string>
+    <string name="welcome_body">Pick the one that fits.</string>
+    <string name="welcome_flooded">My phone is being flooded</string>
+    <string name="welcome_flooded_sub">OTPs keep arriving and it will not stop buzzing.</string>
+    <string name="welcome_ready">I want to be ready</string>
+    <string name="welcome_ready_sub">Nothing is happening yet. Set it up for when it does.</string>
+    <string name="welcome_send">I want to send a flood</string>
+    <string name="welcome_send_sub">A lot of messages to someone else\'s number.</string>
+
+    <!-- The long way round, for someone who came to send a flood -->
+    <string name="detour_title">Looking for the send button</string>
+    <string name="detour_body">This can take a minute.</string>
+    <string name="detour_bar">Still looking</string>
+    <string-array name="detour_findings">
+        <item>Home screen: not there.</item>
+        <item>Settings: not there either.</item>
+        <item>Behind the tail: only more tail.</item>
+        <item>Asked the squirrel. It is finishing its tea.</item>
+        <item>Looked everywhere a second time.</item>
+    </string-array>
+    <string name="detour_over_title">There is no send button</string>
+    <string name="detour_over_body">Anti SMS Bomb cannot send anything. It does one job: keeping a phone quiet while someone floods it with OTPs.</string>
+    <string name="detour_over_more">Flooding a person\'s phone is harassment. The people it happens to are who this app is for.</string>
+    <string name="detour_protect">Protect my phone instead</string>
+    <string name="detour_close">Close the app</string>
+
     <!-- Home: the state -->
     <string name="state_quiet">All quiet</string>
     <string name="state_holding">Holding a flood</string>
@@ -136,6 +163,22 @@
     <string name="untrusted_done">OTPs from %s can be held again.</string>
     <string name="cannot_open">That app could not be opened.</string>
 
+    <!-- After a flood: rate, share, report -->
+    <string name="after_title">How did it go?</string>
+    <string name="after_body">A rating helps other people find the app when this happens to them. If it went badly, the flood\'s numbers help fix it.</string>
+    <string name="rate_play">Rate on Google Play</string>
+    <string name="star_github">Star on GitHub</string>
+    <string name="share_app">Send to a friend</string>
+    <string name="share_text">Anti SMS Bomb keeps your phone quiet during an OTP flood (SMS bombing). Free, no ads, no internet access. %s</string>
+    <string name="report_send">Send this flood\'s numbers</string>
+    <string name="report_sub">Opens your email app with a short report to read first. No message text, codes or sender names.</string>
+    <string name="report_subject">Anti SMS Bomb flood report</string>
+    <string name="report_body">How did it go? Write a line here if you like:\n\n\nThe numbers\nApp: %1$s\nAndroid: %2$s\nPhone: %3$s\nSMS app: %4$s\nSetting: %5$s\nReading texts: %6$s\nAndroid hiding alert content: %7$s\nClearing held alerts: %8$s\nFlood lasted: %9$s\nOTPs held: %10$s\nSenders: %11$s\nRang before the app stepped in: %12$s\nOTPs each minute, from 5 minutes before: %13$s\n</string>
+    <string name="report_yes">yes</string>
+    <string name="report_no">no</string>
+    <string name="report_address" translatable="false">info@codedecoders.io</string>
+    <string name="no_email_app">No email app could open the report.</string>
+
     <string name="history_title">Floods</string>
     <string name="history_empty">No floods on record. When one happens, it is listed here.</string>
     <string name="history_note">Kept on this phone for 30 days.</string>
@@ -196,6 +239,10 @@
     <string name="privacy_policy">Read the privacy policy</string>
     <string name="privacy_policy_url" translatable="false">https://codedecoders.io/anti-sms-bomb/privacy</string>
     <string name="cannot_open_link">No browser could open that page.</string>
+    <string name="pass_on_h">Pass it on</string>
+    <string name="source_code">Source code on GitHub</string>
+    <string name="source_code_sub">Free software under the GPL.</string>
+    <string name="source_url" translatable="false">https://github.com/Maadhav/anti-sms-bomb</string>
     <string name="about_credits">Set in Baloo 2 and Mukta, both by Ek Type, used under the SIL Open Font License.</string>
 
     <!-- Practice flood -->

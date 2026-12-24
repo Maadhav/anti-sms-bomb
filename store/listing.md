@@ -9,7 +9,7 @@ Anti SMS Bomb: OTP flood guard
 
 ## Short description (80 max)
 
-Keeps your phone quiet when a flood of OTP messages hits it.
+Protects your phone from OTP floods. It cannot send messages to anyone.
 
 ## Full description
 

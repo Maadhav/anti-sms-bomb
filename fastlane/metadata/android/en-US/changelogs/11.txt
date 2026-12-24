@@ -1,0 +1,3 @@
+• New: after a flood you can rate the app, send it to a friend, or email the flood's numbers to help improve detection. The report is yours to read and send; the app still has no internet access.
+• New: a first screen that asks what brings you here, so the app starts in the right place.
+• Source code link under "How it works".

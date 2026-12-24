@@ -30,7 +30,7 @@ public final class MainActivity extends Activity implements Guard.Listener {
     static final String EXTRA_OPEN = "open";
     /** Values for {@link #EXTRA_OPEN}; any positive value is the id of a flood to show. */
     static final long FLOOD_CURRENT = -1, PRACTICE_SCREEN = -2;
-    static final int HOME = 0, FLOOD = 1, HISTORY = 2, SETTINGS = 3, ABOUT = 4, PRACTICE = 5;
+    static final int HOME = 0, FLOOD = 1, HISTORY = 2, SETTINGS = 3, ABOUT = 4, PRACTICE = 5, WELCOME = 6, DETOUR = 7;
 
     private static final int ASK_NOTIFICATIONS = 31, ASK_SMS = 32;
     private static final long REFRESH_MS = 5000;
@@ -46,8 +46,9 @@ public final class MainActivity extends Activity implements Guard.Listener {
     private Guard guard;
     private Ui ui;
     private ScrollView scroller;
+    private LinearLayout root;
     private View topStrip;
-    private int topColor;
+    private int topColor, bottomColor;
     private Screen screen;
     private String shown = "";
     private boolean resumed;
@@ -104,7 +105,7 @@ public final class MainActivity extends Activity implements Guard.Listener {
         ui = new Ui(this);
         // The window draws behind the system bars. The strip at the top stands in for the status bar
         // and takes the colour of whatever the screen has at its top; the sides and bottom are padded.
-        LinearLayout root = new LinearLayout(this);
+        root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(ui.p.ground);
         topStrip = new View(this);
@@ -136,7 +137,7 @@ public final class MainActivity extends Activity implements Guard.Listener {
 
         long[] restored = saved == null ? null : saved.getLongArray("stack");
         if (restored != null) for (int i = 0; i + 1 < restored.length; i += 2) stack.add(new long[] {restored[i], restored[i + 1]});
-        if (stack.isEmpty()) stack.add(new long[] {HOME, 0});
+        if (stack.isEmpty()) stack.add(new long[] {firstScreen(), 0});
         if (saved == null) follow(getIntent());
         render(true);
         if (saved != null) {
@@ -205,6 +206,36 @@ public final class MainActivity extends Activity implements Guard.Listener {
 
     // ------------------------------------------------------------------ navigation
 
+    /** Home, or on the very first opening the question of what the person wants the app for. */
+    private int firstScreen() {
+        if (guard.settings.welcomed()) return HOME;
+        // Someone who already set the app up, or had it before it asked, is not asked now.
+        if (GuardService.accessGranted(this) || updated()) {
+            guard.settings.welcomed(true);
+            return HOME;
+        }
+        return WELCOME;
+    }
+
+    /** True when this copy of the app replaced an earlier one, rather than being a first install. */
+    private boolean updated() {
+        try {
+            android.content.pm.PackageInfo info = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return info.lastUpdateTime > info.firstInstallTime;
+        } catch (PackageManager.NameNotFoundException e) {
+            return false;
+        }
+    }
+
+    /** The person has said what they want the app for. From now on it opens on Home. */
+    void begin() {
+        guard.settings.welcomed(true);
+        if (screen != null) screen.leave();
+        stack.clear();
+        stack.add(new long[] {HOME, 0});
+        render(true);
+    }
+
     void open(int target, long argument) {
         if (screen != null) screen.leave();
         stack.add(new long[] {target, argument});
@@ -241,7 +272,7 @@ public final class MainActivity extends Activity implements Guard.Listener {
 
     /** Rebuilds the current screen if what it shows has changed. */
     void refresh() {
-        if (screen == null || isFinishing()) return;
+        if (screen == null || isFinishing() || isDestroyed()) return;
         if (!screen.signature().equals(shown)) render(false);
     }
 
@@ -254,7 +285,7 @@ public final class MainActivity extends Activity implements Guard.Listener {
         View content = screen.build(entering);
         scroller.removeAllViews();
         scroller.addView(content);
-        tintTop(screen.topColor());
+        tint(screen.topColor(), screen.bottomColor());
         if (entering) {
             scroller.scrollTo(0, 0);
             if (Ui.motion()) {
@@ -267,16 +298,22 @@ public final class MainActivity extends Activity implements Guard.Listener {
     }
 
     /**
-     * Colours the status bar area to match the top of the screen, and picks dark or light status
-     * icons to suit. The navigation bar area keeps the page colour, so its icons follow the theme.
+     * Colours the status bar area to match the top of the screen and the navigation bar area to
+     * match its bottom, and picks dark or light system icons to suit each.
+     *
+     * Only Android 15 and later put this window behind the system bars. Before that the bars sit on
+     * the page colour whatever the screen shows, so their icons follow the theme.
      */
-    private void tintTop(int color) {
-        if (color == topColor && topStrip.getTag() != null) return;
-        topColor = color;
+    private void tint(int top, int bottom) {
+        if (top == topColor && bottom == bottomColor && topStrip.getTag() != null) return;
+        topColor = top;
+        bottomColor = bottom;
         topStrip.setTag(Boolean.TRUE);
-        topStrip.setBackgroundColor(color);
-        double light = (0.299 * ((color >> 16) & 0xFF) + 0.587 * ((color >> 8) & 0xFF) + 0.114 * (color & 0xFF)) / 255.0;
-        boolean darkIcons = light > 0.6, darkNavIcons = !ui.p.night;
+        topStrip.setBackgroundColor(top);
+        root.setBackgroundColor(bottom);
+        boolean behindBars = Build.VERSION.SDK_INT >= 35;
+        boolean darkIcons = behindBars ? lightness(top) > 0.6 : !ui.p.night;
+        boolean darkNavIcons = behindBars ? lightness(bottom) > 0.6 : !ui.p.night;
         if (Build.VERSION.SDK_INT >= 30) {
             WindowInsetsController bars = getWindow().getInsetsController();
             if (bars != null) {
@@ -294,8 +331,14 @@ public final class MainActivity extends Activity implements Guard.Listener {
         }
     }
 
+    private static double lightness(int color) {
+        return (0.299 * ((color >> 16) & 0xFF) + 0.587 * ((color >> 8) & 0xFF) + 0.114 * (color & 0xFF)) / 255.0;
+    }
+
     private Screen make(int which, long argument) {
         switch (which) {
+            case WELCOME: return new WelcomeScreen(this);
+            case DETOUR: return new DetourScreen(this, argument);
             case FLOOD: return new FloodScreen(this, argument);
             case HISTORY: return new HistoryScreen(this);
             case SETTINGS: return new SettingsScreen(this);
@@ -384,6 +427,47 @@ public final class MainActivity extends Activity implements Guard.Listener {
     void openPrivacyPolicy() {
         Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.privacy_policy_url)));
         if (!start(view)) Toast.makeText(this, R.string.cannot_open_link, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Opens the app's page on Google Play, in the Play app if the phone has it. */
+    void rateOnPlay() {
+        Intent store = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + getPackageName())).setPackage("com.android.vending");
+        if (!start(store) && !start(new Intent(Intent.ACTION_VIEW, Uri.parse(playLink("rate")))))
+            Toast.makeText(this, R.string.cannot_open_link, Toast.LENGTH_SHORT).show();
+    }
+
+    void openSource() {
+        if (!start(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.source_url)))))
+            Toast.makeText(this, R.string.cannot_open_link, Toast.LENGTH_SHORT).show();
+    }
+
+    /** Hands a line about the app and its link to whichever app the person picks to send it with. */
+    void shareApp() {
+        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, getString(R.string.share_text, playLink("share")));
+        if (!start(Intent.createChooser(send, null))) Toast.makeText(this, R.string.cannot_open, Toast.LENGTH_SHORT).show();
+    }
+
+    /** The app's Play page, marked as reached from inside the app for any report that shows where installs came from. */
+    private String playLink(String from) {
+        return "https://play.google.com/store/apps/details?id=" + getPackageName()
+                + "&referrer=utm_source%3Dapp%26utm_medium%3D" + from;
+    }
+
+    /**
+     * Opens the person's email app with one flood's numbers addressed to the developer. They can
+     * read and change it before sending; the app itself sends nothing.
+     */
+    void sendReport(Store.Flood flood) {
+        String to = getString(R.string.report_address), subject = getString(R.string.report_subject);
+        String body = Report.body(this, guard, flood);
+        // Email apps differ in where they look for the draft, so it is given both ways.
+        Intent mail = new Intent(Intent.ACTION_SENDTO,
+                Uri.parse("mailto:" + to + "?subject=" + Uri.encode(subject) + "&body=" + Uri.encode(body)))
+                .putExtra(Intent.EXTRA_EMAIL, new String[] {to})
+                .putExtra(Intent.EXTRA_SUBJECT, subject)
+                .putExtra(Intent.EXTRA_TEXT, body);
+        if (!start(mail)) Toast.makeText(this, R.string.no_email_app, Toast.LENGTH_LONG).show();
     }
 
     void launch(String pkg) {

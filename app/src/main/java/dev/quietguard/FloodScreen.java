@@ -75,7 +75,27 @@ final class FloodScreen extends Screen {
         TextView note = ui.caption(host.getString(R.string.held_note));
         note.setPaddingRelative(ui.dp(4), 0, ui.dp(4), 0);
         ui.add(page, note, 18);
+        if (!flood.ongoing()) after(page, flood);
         return page;
+    }
+
+    /**
+     * Once a flood is over: the three things worth asking of someone it has just happened to.
+     * Everyone is offered all three, whether or not the app did well.
+     */
+    private void after(LinearLayout page, Store.Flood flood) {
+        section(page, R.string.after_title);
+        TextView why = ui.body(host.getString(R.string.after_body), p.soft);
+        why.setPaddingRelative(ui.dp(4), 0, ui.dp(4), 0);
+        ui.add(page, why, 2);
+        LinearLayout panel = ui.panel();
+        boolean play = host.getResources().getBoolean(R.bool.play_build);
+        ui.rows(panel, ui.navRow(host.getString(play ? R.string.rate_play : R.string.star_github), null, null,
+                play ? host::rateOnPlay : host::openSource));
+        ui.rows(panel, ui.navRow(host.getString(R.string.share_app), null, null, host::shareApp));
+        ui.rows(panel, ui.navRow(host.getString(R.string.report_send), host.getString(R.string.report_sub), null,
+                () -> host.sendReport(flood)));
+        ui.add(page, panel, 12);
     }
 
     /** The flood at a glance, on the colour the app wears while it holds one: how many, how long, and when each arrived. */

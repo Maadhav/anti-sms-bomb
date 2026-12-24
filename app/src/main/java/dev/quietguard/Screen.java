@@ -1,6 +1,9 @@
 package dev.quietguard;
 
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -28,6 +31,41 @@ abstract class Screen {
 
     /** The colour at the very top of the screen, which the status bar area takes on. */
     int topColor() { return p.ground; }
+
+    /** The colour at the very bottom of the screen, which the area behind the navigation bar takes on. */
+    int bottomColor() { return p.ground; }
+
+    /**
+     * The mascot in the pose of the moment, on the colour of that state. {@code corner} is laid over
+     * the top corner at the start edge: the app's name on Home, a back control elsewhere.
+     */
+    FrameLayout sky(int pose, View corner) { return sky(pose, corner, 230); }
+
+    FrameLayout sky(int pose, View corner, float heightDp) {
+        FrameLayout sky = new FrameLayout(host);
+        sky.setBackgroundColor(Mascot.field(pose, p.night));
+        corner.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+        float density = host.getResources().getDisplayMetrics().density;
+        sky.addView(new MascotView(host, pose, p.night, heightDp, Mascot.TOP)
+                .keepClear(corner.getMeasuredWidth() / density, corner.getMeasuredHeight() / density + 14),
+                new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        sky.addView(corner, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START));
+        return sky;
+    }
+
+    /**
+     * A poster: one state's colours over the whole screen. The mascot sits in its sky at the top,
+     * and the rise it sits on runs to the bottom of the screen carrying {@code land}.
+     */
+    View poster(int pose, View corner, LinearLayout land) {
+        LinearLayout page = ui.column();
+        // A little shorter than on Home, so that everything below fits on a small phone.
+        page.addView(sky(pose, corner, 196));
+        land.setBackgroundColor(ui.field(pose).land);
+        land.setPadding(ui.dp(24), 0, ui.dp(24), ui.dp(32));
+        page.addView(land, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        return page;
+    }
 
     /** A padded column with a back control and the screen's name at the top, for every screen but Home. */
     LinearLayout page(CharSequence title) {

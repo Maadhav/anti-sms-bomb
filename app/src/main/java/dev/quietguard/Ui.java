@@ -210,8 +210,17 @@ final class Ui {
 
     TextView wordmark(CharSequence content, int color) { return voice(content, 19, 700, color); }
 
+    /** The app's name as it stands in the top corner of Home and of the first screen. */
+    TextView appName(int color) {
+        TextView name = wordmark(activity.getString(R.string.app_name), color);
+        name.setPaddingRelative(dp(24), dp(12), dp(24), 0);
+        return name;
+    }
+
     /** The name of a group of things. */
-    TextView head(CharSequence content) { return voice(content, 20, 600, p.ink); }
+    TextView head(CharSequence content) { return head(content, p.ink); }
+
+    TextView head(CharSequence content, int color) { return voice(content, 20, 600, color); }
 
     /** Figures and short results. */
     TextView figure(CharSequence content, int color) { return voice(content, 26, 700, color); }
@@ -326,7 +335,7 @@ final class Ui {
 
     // ------------------------------------------------------------------ touch
 
-    private Drawable ripple(Drawable content, int inkColor, float radiusDp) {
+    Drawable ripple(Drawable content, int inkColor, float radiusDp) {
         GradientDrawable mask = new GradientDrawable();
         mask.setColor(0xFFFFFFFF);
         mask.setCornerRadius(dp(radiusDp));
@@ -628,11 +637,14 @@ final class Ui {
     }
 
     /** The round "back" control at the top of every screen but Home. */
-    View backButton(Runnable action) {
+    View backButton(Runnable action) { return backButton(action, p.tonal, p.ink); }
+
+    /** The same control in other colours, for a screen that is one coloured field. */
+    View backButton(Runnable action, int fill, int ink) {
         FrameLayout hit = new FrameLayout(activity);
         FrameLayout disc = new FrameLayout(activity);
-        disc.setBackground(ripple(rounded(p.tonal, 22), p.ink, 22));
-        disc.addView(new Chevron(true).color(p.ink), new FrameLayout.LayoutParams(dp(9), dp(16), Gravity.CENTER));
+        disc.setBackground(ripple(rounded(fill, 22), ink, 22));
+        disc.addView(new Chevron(true).color(ink), new FrameLayout.LayoutParams(dp(9), dp(16), Gravity.CENTER));
         // The disc shows the press; the touch target is the full 48dp square around it.
         disc.setDuplicateParentStateEnabled(true);
         disc.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

@@ -122,6 +122,10 @@ final class Settings {
 
     /** They were sent to the notification-access screen at least once. */
     boolean accessAttempted() { return p.getBoolean("accessAttempted", false); }
+
+    /** True once the person has said what they want the app for, or was using it before it asked. */
+    boolean welcomed() { return p.getBoolean("welcomed", false); }
+    void welcomed(boolean done) { p.edit().putBoolean("welcomed", done).apply(); }
     void accessAttempted(boolean tried) { p.edit().putBoolean("accessAttempted", tried).apply(); }
 
     // ---- senders that are always let through ----

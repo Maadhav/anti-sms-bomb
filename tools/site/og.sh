@@ -22,7 +22,7 @@ body {{ background: #0f5a5c; color: #fff; position: relative; --hill: #0b4a4d; f
 .words {{ position: absolute; left: 72px; top: 56px; width: 600px; z-index: 2; }}
 .name {{ font: 700 34px/1 "Baloo 2"; display: flex; align-items: center; gap: 16px; }}
 .name img {{ width: 56px; height: 56px; border-radius: 15px; }}
-h1 {{ margin: 44px 0 0; font: 800 80px/0.98 "Baloo 2"; letter-spacing: -1.5px; }}
+h1 {{ margin: 44px 0 0; font: 800 68px/1.0 "Baloo 2"; letter-spacing: -1.2px; }}
 h1 span {{ display: block; }}
 h1 span + span {{ margin-top: 12px; }}
 .site {{ position: absolute; left: 72px; bottom: 30px; font: 600 30px/1 "Mukta"; color: #d9eeea; z-index: 2; }}
@@ -34,7 +34,7 @@ h1 span + span {{ margin-top: 12px; }}
 </style>
 <div class="words">
   <div class="name"><img src="{fonts}/icon-192.png" alt="">Anti SMS Bomb</div>
-  <h1><span>This is not an<br>SMS bomber.</span><span>It is for the<br>other end.</span></h1>
+  <h1><span>Getting SMS<br>bombed?</span><span>Make your phone<br>quiet again.</span></h1>
 </div>
 <div class="site">A free Android app for OTP floods. <b>antismsbomb.xyz</b></div>
 {art}''')

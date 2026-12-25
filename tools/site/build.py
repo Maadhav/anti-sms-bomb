@@ -424,7 +424,7 @@ def content_page(page, pages):
 # ------------------------------------------------------------------------------------ the front page
 
 def front_page(pages):
-    desc = 'Not an SMS bomber: the app for the phone on the other end. Free and open source for Android. It notices an OTP flood, switches the noise off and clears the alerts until it passes.'
+    desc = 'Getting SMS bombed? A free, open-source Android app that notices an OTP flood, switches the noise off and clears the alerts until it passes. Not an SMS bomber.'
     data = [{
         '@context': 'https://schema.org', '@type': 'WebSite', 'name': SITE, 'url': BASE,
         'description': desc, 'inLanguage': 'en', 'author': AUTHOR, 'publisher': AUTHOR,
@@ -445,7 +445,7 @@ def front_page(pages):
   {bar([('alarm', '/otp-flood-what-to-do/', 'Being flooded now?'), ('roomy', '/help/', 'Help'), ('roomy', REPO, 'GitHub')])}
   <div class="wrap scene">
     <div class="words">
-      <h1><span>This is not an SMS bomber.</span> <span>It is for the other end.</span></h1>
+      <h1><span>Getting SMS bombed?</span> <span>Make your phone quiet again.</span></h1>
       <p class="lede">Anti SMS Bomb is a free Android app. When dozens of login codes hit your phone at once, it switches the noise off and clears the alerts until the flood has passed.</p>
       <div class="actions">
         <a class="button" href="{play('hero')}">Get it on Google Play</a>

@@ -42,6 +42,10 @@ KINDS = {
     'developers': ('If you build sign-up forms', 'Also for builders'),
 }
 REQUIRED = ['path', 'title', 'description', 'h1', 'lede', 'kind', 'nav', 'summary', 'body', 'sources', 'checked']
+# The front page links every content page; these come first, in this order (what people look for most).
+FRONT_FIRST = ['otp-flood-what-to-do/', 'sms-bomber-protection/', 'otp-not-requested/', 'silence-otp-flood-android/',
+               'what-is-sms-bombing/', 'otp-flood-or-fraud/', 'report-sms-bombing-india/', 'jio-airtel-vi-otp-flood/',
+               'sms-bombing-iphone/', 'call-bombing/', 'how-it-works/', 'sms-bomber/']
 
 ANALYTICS = None
 if (SRC / 'analytics.json').exists():
@@ -490,7 +494,7 @@ def front_page(pages):
   </section>
 
   <div class="wrap gap">
-    <section class="field field-looking band flip hunt" data-hunt>
+    <section class="field field-looking band flip hunt" id="send-button" data-hunt>
       <div class="words">
         <h2>Came here to bomb someone?</h2>
         <p class="lede">It happens. The name does have "SMS Bomb" in it. You are welcome to look for the send button.</p>
@@ -584,10 +588,11 @@ def front_page(pages):
 def front_reading(pages):
     """A short way from the front page into every content page, for people and for search engines."""
     order = list(KINDS)
-    listed = sorted((p for p in pages if p['path'] != 'privacy/'), key=lambda p: order.index(p['kind']))
+    listed = sorted((p for p in pages if p['path'] != 'privacy/'),
+                    key=lambda p: (FRONT_FIRST.index(p['path']) if p['path'] in FRONT_FIRST else len(FRONT_FIRST), order.index(p['kind'])))
     if len(listed) < 3:
         return ''
-    items = ''.join(f'<li><a href="/{p["path"]}">{p["nav"]}</a><span>{p["summary"]}</span></li>' for p in listed[:8])
+    items = ''.join(f'<li><a href="/{p["path"]}">{p["nav"]}</a><span>{p["summary"]}</span></li>' for p in listed)
     return f'''
   <section class="wrap gap reading">
     <h2>If you want to know more</h2>

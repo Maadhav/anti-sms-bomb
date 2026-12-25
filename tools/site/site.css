@@ -96,10 +96,10 @@ code { font: 0.92em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 1rem; }
 .scene .words { position: relative; z-index: 2; padding-block: clamp(1.6rem, 5vw, 3.6rem) clamp(3rem, 8vw, 5.5rem); }
 .scene h1 { font-size: clamp(2.5rem, 5.4vw, 4.15rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.018em; }
-.scene h1 span { display: block; }
+.scene h1 span { display: block; text-wrap: balance; }
 .scene h1 span + span { margin-top: 0.14em; }
 .scene .lede { margin-top: 1.3rem; max-width: 32rem; font-size: 1.27rem; line-height: 1.5; color: #d9eeea; }
-.scene .small { margin-top: 1.1rem; font-size: 1.02rem; color: #bfe0db; }
+.scene .small { margin-top: 1.1rem; font-size: 1.02rem; color: #bfe0db; max-width: 30rem; text-wrap: balance; }
 /* The squirrel is drawn larger than its half of the stage; the spare width is only sky. */
 .scene .mascot { position: relative; z-index: 1; width: min(122%, 41rem); max-width: none; margin-inline-start: -1rem; align-self: end; }
 @media (max-width: 52rem) {
@@ -169,6 +169,35 @@ code { font: 0.92em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 .note.away { opacity: 0; transform: translateX(60%); max-height: 0; padding-block: 0; margin-top: -0.5rem; }
 .empty { margin: auto; color: var(--soft); font-size: 1.02rem; text-align: center; padding: 0 1rem; }
 .empty[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- looking for the send button */
+.hunt .lede { margin-top: 1rem; max-width: 33rem; font-size: 1.2rem; }
+.hunt .button { margin-top: 1.4rem; }
+.hunt .search[hidden], .hunt .verdict[hidden], .findings li[hidden] { display: none; }
+.hunt .looking { margin-top: 1.6rem; font: 700 1.45rem/1.2 var(--voice); }
+.meter { margin-top: 0.7rem; height: 0.7rem; border-radius: 0.35rem; background: color-mix(in srgb, var(--ink) 16%, transparent); max-width: 26rem; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--ink); }
+.hunt.is-looking .meter span { width: 100%; transition: width var(--hunt, 14s) linear; }
+.findings { list-style: none; margin: 1.2rem 0 0; padding: 0; max-width: 31rem; }
+.findings li { position: relative; padding-inline-start: 1.5rem; }
+.findings li + li { margin-top: 0.45rem; }
+.findings li::before { content: ""; position: absolute; inset-inline-start: 0.1rem; top: 0.62em; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--ink); }
+.findings li.is-new { animation: found 0.36s ease-out; }
+@keyframes found { from { opacity: 0; transform: translateY(7px); } }
+.verdict { margin-top: 1.5rem; max-width: 33rem; }
+.verdict h3 { font: 800 clamp(1.7rem, 4vw, 2.3rem)/1.1 var(--voice); }
+.verdict p { margin-top: 0.7rem; }
+.verdict.is-new { animation: found 0.4s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .hunt.is-looking .meter span { transition: none; }
+  .findings li.is-new, .verdict.is-new { animation: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* While the search is on, the squirrel looks harder. */
+  .hunt.is-looking .art-looking .head { animation-duration: 1.5s; }
+  .hunt.is-looking .art-looking .eye { animation-duration: 1.9s; }
+  .hunt.is-looking .art-looking .dot { animation-duration: 0.8s; }
+}
 
 /* ---------------------------------------------------------------- what it does, and does not */
 .band { border-radius: var(--round); display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); column-gap: clamp(1rem, 3vw, 2.4rem); align-items: end; }

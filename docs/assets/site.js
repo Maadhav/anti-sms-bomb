@@ -1,5 +1,6 @@
-/* Anti SMS Bomb: the website's only script. It does two things: rests the squirrel's motion while a
-   picture is off the screen, and runs the practice flood. Nothing is sent anywhere. */
+/* Anti SMS Bomb: the website's only script. It rests the squirrel's motion while a picture is off
+   the screen, runs the search for the send button, and runs the practice flood. Nothing is sent
+   anywhere. */
 (function () {
   'use strict';
 
@@ -11,6 +12,55 @@
     }, { rootMargin: '120px' });
     pictures.forEach(function (picture) { watcher.observe(picture); });
   }
+
+  // ------------------------------------------------------------ looking for the send button
+  // The app's own joke for someone who came hoping to send a flood: a slow search that finds
+  // nothing, in the app's own words. Without this script the page simply shows how it ends.
+  (function () {
+    var hunt = document.querySelector('[data-hunt]');
+    if (!hunt) return;
+    var look = hunt.querySelector('[data-look]');
+    var search = hunt.querySelector('[data-search]');
+    var verdict = hunt.querySelector('[data-verdict]');
+    var findings = hunt.querySelectorAll('.findings li');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var LENGTH = 14000, FOUND_AT = [1600, 4000, 6600, 9400, 12000];
+    var waits = [];
+
+    function hide() {
+      waits.forEach(window.clearTimeout);
+      waits = [];
+      hunt.classList.remove('is-looking');
+      search.hidden = true;
+      verdict.hidden = true;
+      verdict.classList.remove('is-new');
+      findings.forEach(function (item) { item.hidden = true; item.classList.remove('is-new'); });
+    }
+
+    hide();
+    look.hidden = false;
+    hunt.style.setProperty('--hunt', LENGTH / 1000 + 's');
+
+    look.addEventListener('click', function () {
+      hide();
+      look.disabled = true;
+      search.hidden = false;
+      // Next frame, so the bar starts from empty each time.
+      window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { hunt.classList.add('is-looking'); }); });
+      findings.forEach(function (item, i) {
+        waits.push(window.setTimeout(function () { item.hidden = false; item.classList.add('is-new'); }, FOUND_AT[i]));
+      });
+      waits.push(window.setTimeout(function () {
+        hunt.classList.remove('is-looking');
+        search.hidden = true;
+        verdict.hidden = false;
+        verdict.classList.add('is-new');
+        look.textContent = 'Look again';
+        look.disabled = false;
+        if (!still) verdict.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }, LENGTH));
+    });
+  })();
 
   // ------------------------------------------------------------ the practice flood
   var stage = document.querySelector('[data-practice]');

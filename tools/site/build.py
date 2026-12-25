@@ -78,7 +78,7 @@ def finale(up, medium, heading, body):
         <li><a href="{REPO}">Source code</a></li>
         <li><a href="{REPO}/issues/new/choose">Report a problem</a></li>
       </ul>
-      <p>Anti SMS Bomb is free, open-source software under the GPL, version 3 or later. The name and the squirrel are reserved. This site sets no cookies and loads nothing from other websites. Made in India.</p>
+      <p>Anti SMS Bomb is free, open-source software under the GPL, version 3 or later. The name and the squirrel are reserved. This site sets no cookies and loads nothing from other websites. No phones were bombed in the making of this app: the tests use pretend floods. Made in India.</p>
     </div>
   </footer>
 </div>
@@ -99,7 +99,7 @@ def strip():
 
 INDEX = head(
     'Anti SMS Bomb: keep your phone quiet during an OTP flood',
-    'A free, open-source Android app that notices an SMS bombing attack, switches the noise off and clears the alerts until it passes. No internet permission, no ads.',
+    'Not an SMS bomber: the app for the phone on the other end. Free and open source for Android. It notices an OTP flood, switches the noise off and clears the alerts until it passes.',
     '', '',
     f'''<script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Anti SMS Bomb","operatingSystem":"Android 8.0 and later","applicationCategory":"UtilitiesApplication","offers":{{"@type":"Offer","price":"0","priceCurrency":"INR"}},"url":"{BASE}","downloadUrl":"https://play.google.com/store/apps/details?id=io.codedecoders.antismsbomb","license":"https://www.gnu.org/licenses/gpl-3.0.html"}}
@@ -110,13 +110,13 @@ INDEX = head(
   {bar('', [('alarm', 'otp-flood-what-to-do/', 'Being flooded now?'), ('roomy', REPO, 'GitHub')])}
   <div class="wrap scene">
     <div class="words">
-      <h1><span>You cannot stop an OTP flood.</span> <span>You can stop it wrecking your day.</span></h1>
+      <h1><span>This is not an SMS bomber.</span> <span>It is for the other end.</span></h1>
       <p class="lede">Anti SMS Bomb is a free Android app. When dozens of login codes hit your phone at once, it switches the noise off and clears the alerts until the flood has passed.</p>
       <div class="actions">
         <a class="button" href="{play('hero')}">Get it on Google Play</a>
         <a class="button quiet" href="{REPO}">See the source</a>
       </div>
-      <p class="small">Free, about 460 KB, no ads, and it cannot go online.</p>
+      <p class="small">Free, about 460 KB, no ads. It cannot go online, and it has never sent a text in its life.</p>
     </div>
     <div class="mascot">
 {art('holding')}    </div>
@@ -133,8 +133,8 @@ INDEX = head(
 
   <section class="wrap gap practice" data-practice>
     <div class="intro">
-      <h2>Run a practice flood, right here</h2>
-      <p class="lede">Someone types your number into an "SMS bomber" and a long list of real companies each text you a login code. Blocking does nothing, because every sender is genuine. Press the button to watch ten of them arrive, and what the app does about it.</p>
+      <h2>Go on, bomb this phone</h2>
+      <p class="lede">It is the only one this site will let you. In a real flood, someone types your number into an "SMS bomber" and a long list of real companies each text you a login code. Blocking does nothing, because every sender is genuine. Press the button to watch ten of them arrive, and what the app does about it.</p>
       <button class="button" type="button" data-start hidden>Start practice flood</button>
     </div>
     <div class="result">
@@ -153,6 +153,35 @@ INDEX = head(
       <p class="empty">No notifications. Press "Start practice flood".</p>
     </div>
   </section>
+
+  <div class="wrap gap">
+    <section class="field field-looking band flip hunt" data-hunt>
+      <div class="words">
+        <h2>Came here to bomb someone?</h2>
+        <p class="lede">It happens. The name does have "SMS Bomb" in it. You are welcome to look for the send button.</p>
+        <button class="button" type="button" data-look hidden>Find the send button</button>
+        <div class="search" data-search hidden>
+          <p class="looking">Looking for the send button</p>
+          <div class="meter" role="img" aria-label="Still looking"><span></span></div>
+        </div>
+        <ol class="findings" aria-live="polite">
+          <li>Home screen: not there.</li>
+          <li>Settings: not there either.</li>
+          <li>Behind the tail: only more tail.</li>
+          <li>Asked the squirrel. It is finishing its tea.</li>
+          <li>Looked everywhere a second time.</li>
+        </ol>
+        <div class="verdict" data-verdict aria-live="polite">
+          <h3>There is no send button</h3>
+          <p>Anti SMS Bomb cannot send anything. It does one job: keeping a phone quiet while someone floods it with OTPs.</p>
+          <p>Flooding a person's phone is harassment. The people it happens to are who this app is for.</p>
+          <p><a href="otp-flood-what-to-do/">Being flooded yourself? Start here.</a></p>
+        </div>
+      </div>
+      <div class="mascot">
+{art('looking')}      </div>
+    </section>
+  </div>
 
   <div class="wrap gap">
     <section class="field field-paused band">
@@ -175,6 +204,7 @@ INDEX = head(
             <li>Silence the first few codes. A flood can only be recognised once several have arrived.</li>
             <li>Keep other apps audible: while sound is off, their notifications are silent too.</li>
             <li>Protect you from fraud. If a flood comes with a call asking for a code, that call is the scam.</li>
+            <li>Send anything. There is no send button. We looked.</li>
           </ul>
         </div>
       </div>
@@ -329,7 +359,7 @@ LOST = head('Nothing here: Anti SMS Bomb', 'This page does not exist.', '404.htm
   {bar('/', [('alarm', '/otp-flood-what-to-do/', 'Being flooded now?')])}
   <div class="wrap words">
     <h1>Nothing here</h1>
-    <p class="lede" style="margin-top:1rem;font-size:1.27rem;max-width:30rem">The squirrel has looked. This page does not exist, or has moved.</p>
+    <p class="lede" style="margin-top:1rem;font-size:1.27rem;max-width:30rem">The squirrel has looked. There is no page at this address, and no send button either.</p>
     <div class="actions">
       <a class="button" href="/">Go to the front page</a>
       <a class="button quiet" href="/otp-flood-what-to-do/">What to do in a flood</a>

@@ -10,9 +10,22 @@
   };
   function start() {
     try {
-      window.posthog.init("phc_AqZswSCfZerYek9LZVh4jnucxpCExNvFDfS7wKbr9zpX", {"api_host": "https://eu.i.posthog.com", "cookieless_mode": "always", "autocapture": true, "capture_pageview": true, "capture_pageleave": true, "disable_session_recording": true, "disable_surveys": true, "respect_dnt": true, "person_profiles": "identified_only", "ui_host": "https://eu.posthog.com"});
-      ready = true;
-      waiting.splice(0).forEach(function (entry) { window.asbTrack(entry[0], entry[1]); });
+      var options = {"api_host": "https://eu.i.posthog.com", "cookieless_mode": "always", "autocapture": true, "capture_pageview": false, "capture_pageleave": true, "disable_session_recording": true, "disable_surveys": true, "respect_dnt": true, "person_profiles": "identified_only", "ui_host": "https://eu.posthog.com"};
+      options.loaded = function (counter) {
+        if (ready) return;
+        ready = true;
+        // The library's first request goes to its old address until its settings have arrived,
+        // a moment after it loads. The page view waits for that (four seconds at most), so that
+        // it leaves in the same batch, to the same address, as every other event.
+        var looks = 0;
+        (function view() {
+          var settled = counter.analyticsDefaultEndpoint && counter.analyticsDefaultEndpoint !== '/e/';
+          if (!settled && looks++ < 20) { window.setTimeout(view, 200); return; }
+          try { counter.capture('$pageview', { title: document.title }); } catch (e) { /* counting never breaks the page */ }
+        })();
+        waiting.splice(0).forEach(function (entry) { window.asbTrack(entry[0], entry[1]); });
+      };
+      window.posthog.init("phc_AqZswSCfZerYek9LZVh4jnucxpCExNvFDfS7wKbr9zpX", options);
     } catch (e) { /* counting never breaks the page */ }
   }
   function whenIdle() { (window.requestIdleCallback || function (run) { return window.setTimeout(run, 1500); })(start, { timeout: 4000 }); }

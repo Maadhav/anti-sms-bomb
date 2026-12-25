@@ -657,13 +657,19 @@ def analytics():
     """The loader for PostHog, set to count without cookies or any storage in the browser.
 
     It starts only once the page has finished loading, so it costs the first paint nothing. Until
-    then, and if it never loads, site.js's track() calls are held in a short list or dropped."""
+    then, and if it never loads, site.js's track() calls are held in a short list or dropped.
+
+    The page view is sent by hand, once, instead of by the library's own capture_pageview. The
+    library's own goes out alone at the first instant, to its old address (/e/), before its
+    settings arrive and move everything else to /i/v0/e/. On 25 Dec 2026 page views sent that way
+    were answered "Ok" but never showed up in the project, while batched events did. So the page
+    view here waits for the settings and leaves with the batch."""
     key, host = ANALYTICS['key'], ANALYTICS['host'].rstrip('/')
     options = {
         'api_host': host,
         'cookieless_mode': 'always',
         'autocapture': True,
-        'capture_pageview': True,
+        'capture_pageview': False,
         'capture_pageleave': True,
         'disable_session_recording': True,
         'disable_surveys': True,
@@ -694,9 +700,22 @@ def analytics():
   }};
   function start() {{
     try {{
-      window.posthog.init({json.dumps(key)}, {json.dumps(options)});
-      ready = true;
-      waiting.splice(0).forEach(function (entry) {{ window.asbTrack(entry[0], entry[1]); }});
+      var options = {json.dumps(options)};
+      options.loaded = function (counter) {{
+        if (ready) return;
+        ready = true;
+        // The library's first request goes to its old address until its settings have arrived,
+        // a moment after it loads. The page view waits for that (four seconds at most), so that
+        // it leaves in the same batch, to the same address, as every other event.
+        var looks = 0;
+        (function view() {{
+          var settled = counter.analyticsDefaultEndpoint && counter.analyticsDefaultEndpoint !== '/e/';
+          if (!settled && looks++ < 20) {{ window.setTimeout(view, 200); return; }}
+          try {{ counter.capture('$pageview', {{ title: document.title }}); }} catch (e) {{ /* counting never breaks the page */ }}
+        }})();
+        waiting.splice(0).forEach(function (entry) {{ window.asbTrack(entry[0], entry[1]); }});
+      }};
+      window.posthog.init({json.dumps(key)}, options);
     }} catch (e) {{ /* counting never breaks the page */ }}
   }}
   function whenIdle() {{ (window.requestIdleCallback || function (run) {{ return window.setTimeout(run, 1500); }})(start, {{ timeout: 4000 }}); }}

@@ -8,10 +8,14 @@ of who sent them. When the flood stops, sounds come back by themselves.
 It runs beside your normal SMS app and WhatsApp. It never deletes, blocks or stores a message,
 and it has no internet permission.
 
+<a href="https://play.google.com/store/apps/details?id=io.codedecoders.antismsbomb&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme"><img alt="Get it on Google Play" height="80" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"></a>
+
+**[Install Anti SMS Bomb from Google Play](https://play.google.com/store/apps/details?id=io.codedecoders.antismsbomb&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme)**: free, about 460 KB, no ads, no account.
+That is the right copy for almost everyone. To see what it does before installing, run the
+practice flood in your browser at [antismsbomb.xyz](https://antismsbomb.xyz/).
+
 **In the middle of a flood right now?** Read
 [what to do in the next ten minutes](https://antismsbomb.xyz/otp-flood-what-to-do/).
-
-<a href="https://play.google.com/store/apps/details?id=io.codedecoders.antismsbomb&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme"><img alt="Get it on Google Play" height="64" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"></a>
 
 <p>
 <img alt="A flood being held" width="24%" src="fastlane/metadata/android/en-US/images/phoneScreenshots/1-holding.png">
@@ -85,7 +89,8 @@ The full policy is in [`store/privacy-policy.html`](store/privacy-policy.html).
 
 ## Getting it
 
-- **Google Play** (link above): the build without SMS reading. Works from alerts alone.
+- **[Google Play](https://play.google.com/store/apps/details?id=io.codedecoders.antismsbomb&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme)**, recommended: one tap to install, updates by itself, and Play Protect
+  accepts it. This is the build without SMS reading; it works from alerts alone.
 - **Releases on this page**: the full build, with optional SMS reading. It is signed with a
   different key from the copy Play delivers, so one cannot update the other; pick one source. In
   India, Play Protect tends to block apps like this one (notification access, SMS) when they are
@@ -176,6 +181,9 @@ project, modelled on common message formats. They contain no real codes or accou
   primary input.
 
 ## Contributing
+
+If the app helped you, two small things help the next person find it: a rating on
+[Google Play](https://play.google.com/store/apps/details?id=io.codedecoders.antismsbomb&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme) and a star on this repository.
 
 The most useful report is a message the app got wrong: an OTP it missed, or an ordinary message
 it took for one. See [`CONTRIBUTING.md`](CONTRIBUTING.md).

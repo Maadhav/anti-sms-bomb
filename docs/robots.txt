@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maadhav.github.io/anti-sms-bomb/sitemap.xml

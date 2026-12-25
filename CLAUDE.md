@@ -105,6 +105,16 @@ tools/dev.sh build|shot FILE|texts|send ACTION [extras]|state
   `res/values/strings.xml`; the Play build's wording overrides are in
   `app/src/play/res/values/strings.xml` and must be kept in step when those strings change.
 
+## The website
+
+`docs/` is the app's site, served by GitHub Pages at https://maadhav.github.io/anti-sms-bomb/: a
+landing page and help pages for people in the middle of a flood. Plain HTML and one stylesheet, no
+build step, no scripts, nothing loaded from other sites. The squirrel pictures are generated from
+`Mascot.java`, the fonts are subsets of the app's own. Rules for help pages: every factual claim
+has a source linked at the foot of the page and quotations are word for word; each page carries a
+"last checked" date; never promise that the app stops, blocks or prevents a flood; safety advice
+(never share a code, check the bank, 1930 and cybercrime.gov.in in India) comes before the app.
+
 ## Reference devices
 
 - Nothing Phone (1), Android 15, Google Messages as the SMS app. It has no notification assistant,

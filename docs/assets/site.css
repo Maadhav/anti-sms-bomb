@@ -1,0 +1,181 @@
+/* Anti SMS Bomb: help site. Colours and type follow the app (Ui.java, Mascot.java). */
+
+@font-face {
+  font-family: "Baloo 2";
+  src: url("baloo2.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mukta";
+  src: url("mukta-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mukta";
+  src: url("mukta-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: #fdfaf8;
+  --raised: #f5eef1;
+  --line: #e6dce1;
+  --ink: #2a1a2b;
+  --soft: #6b5a6c;
+  --mor: #0f5a5c;
+  --mor-deep: #0b4a4d;
+  --on-mor: #ffffff;
+  --on-mor-soft: #d5ebe8;
+  --pista: #cde8c3;
+  --pista-deep: #b5dba9;
+  --rose: #b8234a;
+  --rose-wash: #f8d7dc;
+  --link: #0f5a5c;
+  --voice: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --reading: "Mukta", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1a1220;
+    --raised: #271c2d;
+    --line: #3b2e42;
+    --ink: #f6eff3;
+    --soft: #bdadbf;
+    --mor: #11686a;
+    --mor-deep: #0c5557;
+    --pista: #27432f;
+    --pista-deep: #1f3827;
+    --rose: #ff9db2;
+    --rose-wash: #4d2733;
+    --link: #8fd6cf;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.16rem/1.6 var(--reading);
+}
+img, svg { max-width: 100%; display: block; }
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+a:focus-visible, .button:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+strong, b { font-weight: 600; }
+h1, h2, h3 { font-family: var(--voice); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; margin: 0; }
+h2 { font-size: clamp(1.7rem, 4.2vw, 2.25rem); }
+h3 { font-size: 1.3rem; font-weight: 600; }
+p { margin: 0; }
+p + p { margin-top: 0.85em; }
+
+.wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+.column { max-width: 39rem; }
+
+/* The bar at the top: the app's name and two ways out. */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.name { font: 700 1.3rem/1 var(--voice); color: inherit; text-decoration: none; white-space: nowrap; }
+.bar nav { display: flex; gap: 1.3rem; font-weight: 600; font-size: 1.02rem; }
+.bar nav a { color: inherit; white-space: nowrap; }
+@media (max-width: 30rem) { .bar nav .roomy { display: none; } }
+
+/* Pills, as in the app. */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.4rem; padding: 0.55rem 1.6rem;
+  border-radius: 1.7rem; border: 0;
+  font: 600 1.14rem/1.2 var(--voice); text-decoration: none; text-align: center;
+  background: var(--ink); color: var(--ground);
+}
+.button.quiet { background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.7rem; }
+
+/* The stage: the squirrel under its tail, on the colour the app wears while it holds a flood. */
+.stage { background: var(--mor); color: var(--on-mor); border-radius: 0 0 2.2rem 2.2rem; overflow: hidden; }
+.stage .bar nav a { color: var(--on-mor); }
+.stage .button { background: var(--on-mor); color: #0b3f41; }
+.stage .button.quiet { background: rgba(255, 255, 255, 0.16); color: var(--on-mor); }
+.scene { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: end; gap: 1rem; padding-top: clamp(1.5rem, 5vw, 3.5rem); }
+.scene .words { padding-bottom: clamp(2.5rem, 7vw, 5rem); }
+.scene h1 { font-size: clamp(2.35rem, 5.6vw, 3.9rem); }
+.scene h1 span { display: block; }
+.scene .lede { margin-top: 1.1rem; max-width: 33rem; font-size: 1.24rem; line-height: 1.5; color: var(--on-mor-soft); }
+.scene .squirrel { align-self: end; width: min(100%, 30rem); justify-self: center; }
+.scene .squirrel svg { overflow: visible; width: 100%; height: auto; }
+@media (max-width: 47rem) {
+  .scene { grid-template-columns: 1fr; }
+  .scene .words { padding-bottom: 0.5rem; }
+  .scene .squirrel { width: min(100%, 23rem); }
+}
+
+/* For someone who arrived mid-flood: the one link that matters to them. */
+.now { margin-top: 1.6rem; padding: 1.2rem 1.5rem; border-radius: 1.75rem; background: var(--rose-wash); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; }
+.now p { font-size: 1.2rem; max-width: 34rem; }
+.now .button { min-height: 3rem; }
+
+section { margin-top: clamp(3.2rem, 8vw, 5.5rem); }
+section > h2 + * { margin-top: 1.1rem; }
+
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.2rem 3.5rem; }
+@media (max-width: 47rem) { .pair { grid-template-columns: 1fr; } }
+.marks { list-style: none; margin: 1rem 0 0; padding: 0; }
+.marks li { position: relative; padding-inline-start: 1.7rem; }
+.marks li + li { margin-top: 0.7rem; }
+.marks li::before { content: ""; position: absolute; inset-inline-start: 0.1rem; top: 0.62em; width: 0.62rem; height: 0.62rem; border-radius: 50%; background: var(--mor); }
+.marks.cannot li::before { background: none; border: 2px solid var(--soft); }
+
+.proofs p + p { margin-top: 1.1rem; }
+
+.shots { display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: 0.6rem; margin-top: 1.4rem; scroll-snap-type: x proximity; }
+.shots figure { margin: 0; flex: 0 0 min(64vw, 15.5rem); scroll-snap-align: start; }
+.shots img { border-radius: 1.75rem; width: 100%; height: auto; }
+
+/* The closing block: the calm squirrel, and the thing to do. */
+.calm { background: var(--pista); border-radius: 2.2rem; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: end; }
+.calm .words { padding: clamp(1.6rem, 4.5vw, 2.8rem); }
+.calm .words p { margin-top: 0.8rem; max-width: 31rem; }
+.calm .squirrel { align-self: end; }
+.calm .squirrel svg { overflow: visible; width: 100%; height: auto; }
+.calm .by-night { display: none; }
+@media (prefers-color-scheme: dark) { .calm .by-day { display: none; } .calm .by-night { display: block; } }
+@media (max-width: 47rem) { .calm { grid-template-columns: 1fr; } .calm .squirrel { width: min(100%, 19rem); justify-self: center; } }
+
+footer { margin-top: clamp(3.2rem, 8vw, 5rem); padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 1.02rem; }
+footer ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-weight: 600; }
+
+/* Help pages: a quiet column to read from. */
+.page .bar { border-bottom: 1px solid var(--line); }
+.article { padding-top: clamp(1.8rem, 5vw, 3rem); }
+.article h1 { font-size: clamp(2.1rem, 5.2vw, 3.1rem); }
+.article .lede { margin-top: 1.1rem; font-size: 1.26rem; line-height: 1.5; }
+.article .checked { margin-top: 0.9rem; color: var(--soft); font-size: 1rem; }
+.article h2 { margin-top: 2.9rem; }
+.article h2 + p, .article h2 + ul, .article h2 + ol { margin-top: 0.9rem; }
+.article ul { padding-inline-start: 1.3rem; margin: 0.9rem 0 0; }
+.article li + li { margin-top: 0.5rem; }
+
+.steps { list-style: none; counter-reset: step; margin: 1.8rem 0 0; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-inline-start: 3.5rem; }
+.steps > li + li { margin-top: 1.5rem; }
+.steps > li::before {
+  content: counter(step); position: absolute; inset-inline-start: 0; top: 0.05rem;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: var(--mor); color: var(--on-mor);
+  font: 700 1.3rem/2.5rem var(--voice); text-align: center;
+}
+.steps h3 { padding-top: 0.32rem; }
+.steps h3 + p { margin-top: 0.3rem; }
+
+.urgent { margin-top: 1.8rem; padding: 1.3rem 1.5rem; border-radius: 1.75rem; background: var(--rose-wash); }
+.urgent h2, .urgent h3 { margin-top: 0; font-size: 1.4rem; }
+.urgent p { margin-top: 0.5rem; }
+.urgent .big { font: 700 1.5rem/1.25 var(--voice); }
+
+.sources { margin-top: 2.9rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: 1.02rem; color: var(--soft); }
+.sources h2 { font-size: 1.2rem; margin-top: 0; color: var(--ink); }
+.sources ul { margin-top: 0.7rem; }
+.article .calm { margin-top: 3rem; }

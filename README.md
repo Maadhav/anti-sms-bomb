@@ -8,6 +8,9 @@ of who sent them. When the flood stops, sounds come back by themselves.
 It runs beside your normal SMS app and WhatsApp. It never deletes, blocks or stores a message,
 and it has no internet permission.
 
+**In the middle of a flood right now?** Read
+[what to do in the next ten minutes](https://antismsbomb.xyz/otp-flood-what-to-do/).
+
 <a href="https://play.google.com/store/apps/details?id=io.codedecoders.antismsbomb&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme"><img alt="Get it on Google Play" height="64" src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"></a>
 
 <p>

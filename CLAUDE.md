@@ -107,10 +107,8 @@ tools/dev.sh build|shot FILE|texts|send ACTION [extras]|state
 
 ## The website
 
-`docs/` is the app's site: a landing page and help pages for people in the middle of a flood. GitHub
-Pages is switched on for it, but as of 2026-12-25 the site has no working address yet (it needs its
-own domain); the pages' canonical links, `sitemap.xml` and `robots.txt` must be updated to the final
-address when it has one. Plain HTML and one stylesheet, no
+`docs/` is the app's site, served by GitHub Pages at https://antismsbomb.xyz/ (`docs/CNAME`): a
+landing page and help pages for people in the middle of a flood. Plain HTML and one stylesheet, no
 build step, no scripts, nothing loaded from other sites. The squirrel pictures are generated from
 `Mascot.java`, the fonts are subsets of the app's own. Rules for help pages: every factual claim
 has a source linked at the foot of the page and quotations are word for word; each page carries a

@@ -6,7 +6,7 @@ PAGE = {
     'title': 'What this website records: Anti SMS Bomb',
     'description': 'This website counts visits and clicks without cookies and without knowing who you are. What is recorded, what is not, and how to switch it off.',
     'h1': 'What this website records',
-    'lede': 'This page is about the website antismsbomb.xyz. The app is a separate matter: it has no internet permission and sends nothing anywhere. Its own policy is <a href="https://codedecoders.io/anti-sms-bomb/privacy">here</a>.',
+    'lede': 'This page is about the website antismsbomb.xyz. The app is a separate matter: it has no internet permission and sends nothing anywhere. It has <a href="https://codedecoders.io/anti-sms-bomb/privacy">its own privacy policy</a>.',
     'kind': 'guide',
     'nav': 'What this website records',
     'summary': 'The website counts visits and clicks without cookies. What is recorded and what is not.',

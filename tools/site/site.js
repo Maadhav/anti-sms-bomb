@@ -1,8 +1,46 @@
-/* Anti SMS Bomb: the website's only script. It rests the squirrel's motion while a picture is off
-   the screen, runs the search for the send button, and runs the practice flood. Nothing is sent
-   anywhere. */
+/* Anti SMS Bomb: the website's own script. It rests the squirrel's motion while a picture is off
+   the screen, runs the search for the send button and the practice flood, and says which buttons
+   were pressed to the visit counter when there is one (count.js; see /privacy/). */
 (function () {
   'use strict';
+
+  // ------------------------------------------------------------ what was pressed
+  // Goes to the counter if the page has one. Never throws, and does nothing without it.
+  function track(name, props) {
+    try { if (typeof window.asbTrack === 'function') window.asbTrack(name, props || {}); } catch (e) { /* counting never breaks the page */ }
+  }
+  var here = window.location.pathname;
+
+  document.addEventListener('click', function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    var to = link.getAttribute('href') || '';
+    if (to.indexOf('play.google.com/store/apps/details?id=io.codedecoders.antismsbomb') >= 0) {
+      var placed = /utm_medium(?:%3D|=)([a-z0-9-]+)/i.exec(to);
+      track('play_click', { placement: placed ? placed[1] : 'unknown', page: here });
+    } else if (to.indexOf('https://github.com/Maadhav/anti-sms-bomb') === 0) {
+      track('source_click', { target: to.replace('https://github.com/Maadhav/anti-sms-bomb', '') || '/', page: here });
+    } else if (to.indexOf('https://wa.me/') === 0) {
+      track('whatsapp_share', { page: here });
+    } else if (to.charAt(0) === '/' && to !== '/' && to !== here) {
+      track('help_click', { to: to, page: here, place: link.closest('header') ? 'bar' : link.closest('footer') ? 'footer' : 'body' });
+    }
+  });
+
+  document.addEventListener('change', function (event) {
+    var box = event.target;
+    if (!box || !box.matches || !box.matches('.steps .tick input')) return;
+    var steps = Array.prototype.slice.call(document.querySelectorAll('.steps .tick input'));
+    track('step_ticked', { step: steps.indexOf(box) + 1, ticked: box.checked, page: here });
+  });
+
+  // "toggle" does not bubble, so it is caught on the way down.
+  document.addEventListener('toggle', function (event) {
+    var item = event.target;
+    if (!item || !item.matches || !item.matches('.questions details') || !item.open) return;
+    var asked = item.querySelector('summary');
+    track('faq_opened', { question: asked ? asked.textContent.trim().slice(0, 120) : '', page: here });
+  }, true);
 
   // ------------------------------------------------------------ rest what cannot be seen
   var pictures = document.querySelectorAll('.art');
@@ -43,6 +81,7 @@
 
     look.addEventListener('click', function () {
       hide();
+      track('send_button_search_started', { again: look.textContent === 'Look again' });
       look.disabled = true;
       search.hidden = false;
       // Next frame, so the bar starts from empty each time.
@@ -57,6 +96,7 @@
         verdict.classList.add('is-new');
         look.textContent = 'Look again';
         look.disabled = false;
+        track('send_button_search_finished', {});
         if (!still) verdict.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       }, LENGTH));
     });
@@ -167,9 +207,11 @@
     after.hidden = false;
     button.textContent = 'Run it again';
     button.disabled = false;
+    track('practice_finished', { let_through: rang, held: held });
   }
 
   button.addEventListener('click', function () {
+    track('practice_started', { again: button.textContent === 'Run it again' });
     reset();
     button.disabled = true;
     // On a narrow screen the phone is below the button: bring it into view before anything arrives.

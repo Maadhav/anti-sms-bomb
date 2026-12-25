@@ -1,0 +1,25 @@
+{
+  "name": "Anti SMS Bomb",
+  "short_name": "Anti SMS Bomb",
+  "description": "Keeps your phone quiet during an OTP flood. This is its website; the app is on Google Play.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "lang": "en",
+  "theme_color": "#0f5a5c",
+  "background_color": "#fdfaf8",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

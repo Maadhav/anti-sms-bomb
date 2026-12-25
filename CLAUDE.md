@@ -108,23 +108,46 @@ tools/dev.sh build|shot FILE|texts|send ACTION [extras]|state
 ## The website
 
 https://antismsbomb.xyz/ is the app's site, served by GitHub Pages from `docs/` (`docs/CNAME`): a
-front page and help pages for people in the middle of a flood. `docs/` is generated output and is
-committed; do not edit it by hand. Rebuild it with `tools/site/build.sh`:
+front page, help pages for people in the middle of a flood, and guides. `docs/` is generated output
+and is committed; do not edit it by hand (the build empties and rewrites it). Rebuild it with
+`tools/site/build.sh`, then run `python3 tools/site/check.py`:
 
+- `tools/site/pages/<name>.py`: one content page each, as a `PAGE` dict (`path`, `title`,
+  `description`, `h1`, `lede`, `kind` of `help`, `guide` or `developers`, `nav`, `summary`, `body`,
+  `sources`, `checked`, and optionally `faq`, `region`). The format is described in full at
+  `load_pages` in `build.py`. A page that breaks a rule stops the build; `--skip-invalid` leaves it out.
+- `tools/site/build.py`: the front page, the help index (`/help/`), the not-found page, and
+  everything shared: head tags, structured data (WebSite, SoftwareApplication, Article,
+  BreadcrumbList, FAQPage, HowTo), breadcrumbs, related pages, footer, sitemap, manifest.
 - `tools/site/SiteArt.java` draws the squirrel's scenes from `Mascot.java` (through reflection, so
-  the app's code is not touched) into `tools/site/art/`, split into the parts that move: tail,
-  body, arms, head, each ear, the eye, plants, clouds, bubbles.
-- `tools/site/build.py` holds the pages' words and writes the HTML.
+  the app's code is not touched) into `tools/site/art/`, split into the parts that move.
 - `tools/site/site.css` is the stylesheet, including all the motion (transforms and opacity only,
-  and none of it for someone who has asked their device for less motion).
-- `tools/site/site.js` is the site's one script: it rests a picture's motion while it is off
-  screen and runs the practice flood on the front page.
+  none of it for someone who asked for less motion). It is put inside every page; the part marked
+  `front-page-only` is left out of the others.
+- `tools/site/site.js` is the site's own script: it rests a picture's motion while it is off
+  screen, runs the practice flood and the search for the send button, and reports presses.
+- `tools/site/static/` holds files copied as they are (fonts, icons, screenshots). `tools/site/og.sh`
+  redraws the link-preview picture (`assets/og.png`) when the headline or the scene changes.
+- `tools/site/check.py` reads the built site for broken links, headings out of order, missing alt
+  text, structured data that does not parse, and bad or repeated titles and descriptions.
+- `tools/site/indexnow.sh` tells Bing and the other IndexNow search engines that pages changed;
+  run it after a change is live. Google reads `sitemap.xml` (submitted in Search Console).
 
-The site has no framework and loads nothing from other websites. Rules for help pages: every
-factual claim has a source linked at the foot of the page and quotations are word for word; each
-page carries a "last checked" date; never promise that the app stops, blocks or prevents a flood;
-safety advice (never share a code, check the bank, 1930 and cybercrime.gov.in in India) comes
-before the app. No em dashes in site copy (the build refuses them).
+Counting visits: `tools/site/analytics.json` (a public, write-only PostHog project key) makes the
+build write `assets/count.js`, which loads PostHog after the page has finished loading, in its
+cookieless mode: no cookies, no browser storage, session recording and surveys off, Do Not Track
+respected. `site.js` sends named events (`play_click`, `source_click`, `help_click`,
+`practice_started`, `practice_finished`, `send_button_search_started`,
+`send_button_search_finished`, `step_ticked`, `whatsapp_share`, `faq_opened`). Without that file
+the site loads nothing from other websites. Whatever the site says about itself in the footer and
+on `/privacy/` must match what `count.js` really does. This is the website only: the app itself
+still has no internet permission and no analytics.
+
+Rules for help pages: every factual claim has a source linked at the foot of the page and
+quotations are word for word; each page carries a "last checked" date; never promise that the app
+stops, blocks or prevents a flood; safety advice (never share a code, check the bank, 1930 and
+cybercrime.gov.in in India) comes before the app. No em dashes in site copy (the build refuses
+them). The site has no framework.
 
 ## Reference devices
 

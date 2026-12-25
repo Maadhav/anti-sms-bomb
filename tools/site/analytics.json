@@ -1,0 +1,8 @@
+{
+  "provider": "posthog",
+  "key": "phc_AqZswSCfZerYek9LZVh4jnucxpCExNvFDfS7wKbr9zpX",
+  "host": "https://eu.i.posthog.com",
+  "ui_host": "https://eu.posthog.com",
+  "cookieless": true,
+  "note": "Project 417322 on PostHog EU. The key is a public, write-only project key meant to sit in page source. The project is set to cookieless counting (server hash mode 2), IP addresses discarded, session recording off, surveys off, heatmaps on."
+}

@@ -62,7 +62,7 @@ practice flood in your browser at [antismsbomb.xyz](https://antismsbomb.xyz/).
 | Input | Needs | Gives |
 |---|---|---|
 | Alerts from the SMS app and WhatsApp | Notification access (required) | Everything the app does. |
-| Incoming texts | SMS permission (optional, not in the Google Play build) | Exact detection where Android hides alert content, sender names for the record, and "always let through" for senders you trust. |
+| Incoming texts | SMS permission (optional, not in the Google Play build) | Exact detection where Android hides alert content, and sender names on those phones: for the record, and so that "always let through" has a name to go by. Where Android shows the sender in the alert, "always let through" works without this. |
 
 A text and its alert are two views of one message. When texts are read, the text is what counts
 and its alert follows the same verdict; the two are matched by the message's own timestamp.
@@ -83,7 +83,7 @@ With SMS access it reads the text itself and the normal thresholds apply.
 - The one thing that can reach the developer is a report you send yourself. After a flood the app
   can open your email app with that flood's numbers (how many OTPs, how fast, your phone model and
   settings; never message text, codes or sender names). You read it before it goes.
-- No ads, no analytics, no account, no third-party libraries. The APK is about 440 KB.
+- No ads, no analytics, no account, no third-party libraries. The APK is about 460 KB.
 
 The full policy is in [`store/privacy-policy.html`](store/privacy-policy.html).
 

@@ -107,13 +107,24 @@ tools/dev.sh build|shot FILE|texts|send ACTION [extras]|state
 
 ## The website
 
-`docs/` is the app's site, served by GitHub Pages at https://antismsbomb.xyz/ (`docs/CNAME`): a
-landing page and help pages for people in the middle of a flood. Plain HTML and one stylesheet, no
-build step, no scripts, nothing loaded from other sites. The squirrel pictures are generated from
-`Mascot.java`, the fonts are subsets of the app's own. Rules for help pages: every factual claim
-has a source linked at the foot of the page and quotations are word for word; each page carries a
-"last checked" date; never promise that the app stops, blocks or prevents a flood; safety advice
-(never share a code, check the bank, 1930 and cybercrime.gov.in in India) comes before the app.
+https://antismsbomb.xyz/ is the app's site, served by GitHub Pages from `docs/` (`docs/CNAME`): a
+front page and help pages for people in the middle of a flood. `docs/` is generated output and is
+committed; do not edit it by hand. Rebuild it with `tools/site/build.sh`:
+
+- `tools/site/SiteArt.java` draws the squirrel's scenes from `Mascot.java` (through reflection, so
+  the app's code is not touched) into `tools/site/art/`, split into the parts that move: tail,
+  body, arms, head, each ear, the eye, plants, clouds, bubbles.
+- `tools/site/build.py` holds the pages' words and writes the HTML.
+- `tools/site/site.css` is the stylesheet, including all the motion (transforms and opacity only,
+  and none of it for someone who has asked their device for less motion).
+- `tools/site/site.js` is the site's one script: it rests a picture's motion while it is off
+  screen and runs the practice flood on the front page.
+
+The site has no framework and loads nothing from other websites. Rules for help pages: every
+factual claim has a source linked at the foot of the page and quotations are word for word; each
+page carries a "last checked" date; never promise that the app stops, blocks or prevents a flood;
+safety advice (never share a code, check the bank, 1930 and cybercrime.gov.in in India) comes
+before the app. No em dashes in site copy (the build refuses them).
 
 ## Reference devices
 

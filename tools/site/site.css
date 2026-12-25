@@ -1,0 +1,471 @@
+/* Anti SMS Bomb: the website. Colours and type follow the app (Ui.java, Mascot.java).
+   Source: tools/site/site.css. tools/site/build.sh writes docs/assets/site.css from it. */
+
+@font-face { font-family: "Baloo 2"; src: url("baloo2.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+@font-face { font-family: "Mukta"; src: url("mukta-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Mukta"; src: url("mukta-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --ground: #fdfaf8;
+  --raised: #f5eef1;
+  --line: #e6dce1;
+  --ink: #2a1a2b;
+  --soft: #6b5a6c;
+  --rose: #d9365e;
+  --rose-ink: #b8234a;
+  --rose-wash: #f8d7dc;
+  --rang: #6b5a6c;
+  --held: #d9365e;
+  --mor: #0f5a5c;
+  --link: #0f5a5c;
+  --bezel: #2a1a2b;
+  --voice: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --reading: "Mukta", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --round: 2.4rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1a1220;
+    --raised: #271c2d;
+    --line: #3b2e42;
+    --ink: #f6eff3;
+    --soft: #bdadbf;
+    --rose: #ff86a0;
+    --rose-ink: #ff9db2;
+    --rose-wash: #4d2733;
+    --rang: #d9ccdb;
+    --held: #ff86a0;
+    --mor: #11686a;
+    --link: #8fd6cf;
+    --bezel: #0d0911;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.16rem/1.6 var(--reading); overflow-x: hidden; }
+img, svg { max-width: 100%; display: block; }
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
+strong, b { font-weight: 600; }
+h1, h2, h3 { font-family: var(--voice); font-weight: 700; line-height: 1.08; letter-spacing: -0.012em; margin: 0; }
+h2 { font-size: clamp(1.95rem, 4.6vw, 2.9rem); }
+h3 { font-size: 1.32rem; font-weight: 600; line-height: 1.2; }
+p { margin: 0; }
+p + p { margin-top: 0.85em; }
+code { font: 0.92em/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+.wrap { width: min(100% - 2.5rem, 70rem); margin-inline: auto; }
+.column { max-width: 39rem; }
+.gap { margin-top: clamp(3.4rem, 9vw, 6.5rem); }
+
+/* ---------------------------------------------------------------- the bar at the top */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; position: relative; z-index: 3; }
+.name { display: inline-flex; align-items: center; gap: 0.6rem; font: 700 1.3rem/1 var(--voice); color: inherit; text-decoration: none; white-space: nowrap; }
+.name img { width: 2.1rem; height: 2.1rem; border-radius: 0.62rem; }
+.bar nav { display: flex; align-items: center; gap: 1.2rem; font-weight: 600; font-size: 1.02rem; }
+.bar nav a { color: inherit; white-space: nowrap; }
+.bar nav .alarm { background: var(--rose-wash); color: var(--ink); text-decoration: none; padding: 0.42rem 0.95rem; border-radius: 2rem; }
+@media (max-width: 34rem) { .bar nav .roomy { display: none; } .name img { display: none; } }
+
+/* ---------------------------------------------------------------- pills, as in the app */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.5rem; padding: 0.55rem 1.7rem; border-radius: 1.75rem; border: 0; cursor: pointer;
+  font: 600 1.16rem/1.2 var(--voice); text-decoration: none; text-align: center;
+  background: var(--ink); color: var(--ground);
+  transition: transform 0.16s ease;
+}
+.button:active { transform: scale(0.97); }
+.button:disabled { opacity: 0.45; cursor: default; }
+.button.quiet { background: color-mix(in srgb, var(--ink) 11%, transparent); color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.7rem; }
+
+/* ---------------------------------------------------------------- a scene: one of the app's states, as a coloured field */
+.field { background: var(--field); position: relative; overflow: hidden; }
+.art { display: block; width: 100%; height: auto; overflow: visible; }
+.art * { transform-box: view-box; }
+
+/* The flood: where the page starts. */
+.stage { color: #fff; border-radius: 0 0 var(--round) var(--round); }
+.stage .bar nav a { color: #fff; }
+.stage .bar nav .alarm { color: #2a1a2b; background: #f8d7dc; }
+.stage .button { background: #fff; color: #0b3f41; }
+.stage .button.quiet { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 1rem; }
+.scene .words { position: relative; z-index: 2; padding-block: clamp(1.6rem, 5vw, 3.6rem) clamp(3rem, 8vw, 5.5rem); }
+.scene h1 { font-size: clamp(2.5rem, 5.4vw, 4.15rem); font-weight: 800; line-height: 1.0; letter-spacing: -0.018em; }
+.scene h1 span { display: block; }
+.scene h1 span + span { margin-top: 0.14em; }
+.scene .lede { margin-top: 1.3rem; max-width: 32rem; font-size: 1.27rem; line-height: 1.5; color: #d9eeea; }
+.scene .small { margin-top: 1.1rem; font-size: 1.02rem; color: #bfe0db; }
+/* The squirrel is drawn larger than its half of the stage; the spare width is only sky. */
+.scene .mascot { position: relative; z-index: 1; width: min(122%, 41rem); max-width: none; margin-inline-start: -1rem; align-self: end; }
+@media (max-width: 52rem) {
+  .scene { grid-template-columns: 1fr; }
+  .scene .words { padding-bottom: 0.6rem; }
+  .scene .mascot { width: min(100%, 25rem); margin-inline: auto; margin-top: 1.4rem; }
+}
+
+/* For someone who arrived in the middle of a flood. */
+.now { margin-top: 1.4rem; padding: 1.15rem 1.5rem; border-radius: 1.9rem; background: var(--rose-wash); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem 1.5rem; }
+.now p { font-size: 1.2rem; max-width: 36rem; }
+.now .button { min-height: 3rem; }
+
+/* ---------------------------------------------------------------- the practice flood */
+.practice { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 23rem); grid-template-areas: "intro phone" "result phone"; column-gap: 4rem; align-items: start; }
+.practice .intro { grid-area: intro; }
+.practice .result { grid-area: result; }
+.practice .phone { grid-area: phone; align-self: center; }
+.practice .lede { margin-top: 1rem; max-width: 33rem; }
+.practice .button { margin-top: 1.5rem; }
+.practice .fine { margin-top: 1.1rem; font-size: 1rem; color: var(--soft); max-width: 31rem; }
+/* On a phone the picture of a phone comes straight after the button that starts it. */
+@media (max-width: 52rem) { .practice { grid-template-columns: 1fr; grid-template-areas: "intro" "phone" "result"; } .practice .phone { justify-self: center; margin-top: 1.8rem; } }
+
+.board { margin-top: 1.7rem; padding: 1.2rem 1.3rem 1.1rem; border-radius: 1.75rem; background: var(--raised); max-width: 27rem; }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem 0.5rem; list-style: none; margin: 0; padding: 0; }
+.strip svg { width: 100%; height: auto; color: var(--line); --dots: transparent; transition: color 0.2s; }
+.strip .rang svg { color: var(--rang); }
+.strip .held svg { color: var(--held); --dots: #fff; }
+.strip .pop svg { animation: pop 0.34s cubic-bezier(0.3, 1.6, 0.6, 1); }
+@keyframes pop { from { transform: scale(0.55); } }
+.tally { margin-top: 0.7rem; font: 700 1.7rem/1.15 var(--voice); }
+.legend { display: flex; gap: 1.2rem; margin-top: 0.35rem; font-size: 1rem; color: var(--soft); }
+.legend span::before { content: ""; display: inline-block; width: 0.72rem; height: 0.72rem; border-radius: 50%; margin-inline-end: 0.45rem; background: var(--rang); }
+.legend .is-held::before { background: var(--held); }
+.after { margin-top: 0.9rem; font-size: 1.02rem; color: var(--soft); max-width: 31rem; }
+.after[hidden] { display: none; }
+
+.phone { width: min(100%, 23rem); height: 35rem; background: var(--ground); border: 0.55rem solid var(--bezel); border-radius: 2.9rem; padding: 0.9rem 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.55rem; overflow: hidden; position: relative; box-shadow: 0 1.4rem 2.6rem -1.4rem color-mix(in srgb, var(--bezel) 55%, transparent); }
+.phone.buzz { animation: buzz 0.36s linear; }
+@keyframes buzz {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-3px) rotate(-0.7deg); }
+  30% { transform: translateX(3px) rotate(0.7deg); }
+  45% { transform: translateX(-3px) rotate(-0.5deg); }
+  60% { transform: translateX(2px) rotate(0.5deg); }
+  80% { transform: translateX(-1px) rotate(0); }
+}
+.phone-top { display: flex; justify-content: space-between; align-items: center; padding: 0 0.55rem; font-weight: 600; font-size: 0.98rem; }
+.sound { padding: 0.12rem 0.7rem; border-radius: 1rem; background: var(--raised); transition: background 0.25s, color 0.25s; }
+.phone.buzz .sound { background: var(--held); color: #fff; }
+.phone.quieted .sound { background: var(--mor); color: #fff; }
+.status { display: flex; gap: 0.7rem; align-items: center; padding: 0.7rem 0.85rem; border-radius: 1.35rem; background: var(--mor); color: #fff; animation: note-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.status[hidden] { display: none; }
+.status img { width: 2.2rem; height: 2.2rem; border-radius: 0.6rem; flex: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.28); }
+.status strong { display: block; font: 600 1.06rem/1.2 var(--voice); }
+.status span { display: block; font-size: 0.95rem; line-height: 1.3; color: #d9eeea; }
+.shade { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.note { display: flex; gap: 0.7rem; align-items: center; padding: 0.62rem 0.8rem; border-radius: 1.35rem; background: var(--raised); max-height: 4.6rem; overflow: hidden; animation: note-in 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.2); transition: opacity 0.3s, transform 0.35s, max-height 0.3s 0.12s, padding 0.3s 0.12s, margin 0.3s 0.12s; }
+@keyframes note-in { from { transform: translateY(-70%) scale(0.96); opacity: 0; } }
+.note .who { flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; font: 700 1.05rem/1 var(--voice); background: var(--tint, var(--line)); color: #2a1a2b; }
+.note .what { min-width: 0; flex: 1; }
+.note strong { display: block; font: 600 1.02rem/1.2 var(--voice); }
+.note .what span { display: block; font-size: 0.93rem; line-height: 1.3; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.note .tag { flex: none; font: 600 0.86rem/1 var(--voice); padding: 0.32rem 0.6rem; border-radius: 1rem; background: var(--rose-wash); color: var(--rose-ink); }
+.note.held { opacity: 0.62; }
+.note.away { opacity: 0; transform: translateX(60%); max-height: 0; padding-block: 0; margin-top: -0.5rem; }
+.empty { margin: auto; color: var(--soft); font-size: 1.02rem; text-align: center; padding: 0 1rem; }
+.empty[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- what it does, and does not */
+.band { border-radius: var(--round); display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); column-gap: clamp(1rem, 3vw, 2.4rem); align-items: end; }
+.band .mascot { align-self: end; min-width: 0; }
+.band .words { min-width: 0; }
+.band .words { padding: clamp(1.8rem, 5vw, 3.2rem) clamp(1.5rem, 4vw, 3rem) clamp(3.6rem, 7vw, 4.8rem) 0; position: relative; z-index: 1; }
+.band.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
+.band.flip .words { padding: clamp(1.8rem, 5vw, 3.2rem) 0 clamp(3.6rem, 7vw, 4.8rem) clamp(1.5rem, 4vw, 3rem); }
+@media (max-width: 52rem) {
+  .band, .band.flip { grid-template-columns: 1fr; }
+  .band .words, .band.flip .words { padding: 1.8rem 1.4rem 0.6rem; order: 1; }
+  .band .mascot { order: 2; width: min(100%, 20rem); justify-self: center; }
+}
+/* The one scene that is night whatever the time: the squirrel asleep under the moon. */
+.field-asleep.night { --field: #2c2631; --hill: #241f29; --sky: #f7ecc9; --detail: rgba(255, 255, 255, 0.72); --ink: #f6eff3; --soft: #bdadbf; --link: #8fd6cf; --rose: #ff86a0; --ground: #1a1220; color: var(--ink); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem 2.6rem; }
+@media (max-width: 40rem) { .pair { grid-template-columns: 1fr; } }
+.pair h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
+.marks { list-style: none; margin: 0.9rem 0 0; padding: 0; }
+.marks li { position: relative; padding-inline-start: 1.6rem; line-height: 1.5; }
+.marks li + li { margin-top: 0.65rem; }
+.marks li::before { content: ""; position: absolute; inset-inline-start: 0.05rem; top: 0.52em; width: 0.66rem; height: 0.66rem; border-radius: 50%; background: var(--ink); }
+.marks.cannot li::before { background: none; border: 2px solid var(--ink); }
+
+/* The receipt: the app's whole list of permissions, as it is written in the app. */
+.receipt { list-style: none; margin: 1.3rem 0 0; padding: 1.1rem 1.3rem; border-radius: 1.4rem; background: var(--ground); max-width: 34rem; }
+.receipt li { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); column-gap: 1rem; align-items: baseline; }
+.receipt li + li { margin-top: 0.4rem; }
+.receipt code { font-size: 0.9rem; overflow-wrap: anywhere; }
+.receipt span { font-size: 1.02rem; }
+@media (max-width: 34rem) { .receipt li { grid-template-columns: 1fr; } .receipt li + li { margin-top: 0.7rem; } }
+.receipt .missing { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--rose); }
+.proofs { margin-top: 1.3rem; max-width: 36rem; }
+.proofs p + p { margin-top: 0.9rem; }
+
+/* ---------------------------------------------------------------- the app itself */
+.shots { display: flex; gap: 1.1rem; overflow-x: auto; padding-bottom: 0.6rem; margin-top: 1.5rem; scroll-snap-type: x proximity; }
+.shots figure { margin: 0; flex: 0 0 min(66vw, 16.4rem); scroll-snap-align: start; }
+.shots img { border-radius: 1.9rem; width: 100%; height: auto; }
+
+/* ---------------------------------------------------------------- the quiet at the end */
+.finale { border-radius: var(--round) var(--round) 0 0; }
+.finale .inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: end; column-gap: 1rem; }
+.finale .words { padding-block: clamp(2.2rem, 6vw, 4.2rem) clamp(2.4rem, 6vw, 4.4rem); position: relative; z-index: 1; }
+.finale .words p { margin-top: 0.9rem; max-width: 31rem; font-size: 1.2rem; }
+.finale .mascot { width: min(100%, 27rem); justify-self: center; align-self: end; }
+@media (max-width: 52rem) { .finale .inner { grid-template-columns: 1fr; } .finale .words { padding-bottom: 0.4rem; } .finale .mascot { width: min(100%, 20rem); } }
+.foot { background: var(--hill); padding-block: 1.6rem 2.6rem; font-size: 1.02rem; position: relative; z-index: 1; }
+.foot ul { list-style: none; margin: 0 0 0.9rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem 1.5rem; font-weight: 600; }
+.foot a { color: inherit; }
+.foot p { max-width: 52rem; opacity: 0.86; }
+
+/* ---------------------------------------------------------------- help pages: a quiet column to read from */
+.page .bar { border-bottom: 1px solid var(--line); }
+.article { padding-top: clamp(1.8rem, 5vw, 3.2rem); }
+.article h1 { font-size: clamp(2.2rem, 5.6vw, 3.4rem); font-weight: 800; line-height: 1.03; }
+.article .lede { margin-top: 1.15rem; font-size: 1.27rem; line-height: 1.5; }
+.article .checked { margin-top: 0.9rem; color: var(--soft); font-size: 1rem; }
+.article h2 { margin-top: 3rem; font-size: clamp(1.6rem, 3.8vw, 2.2rem); }
+.article h2 + p, .article h2 + ul, .article h2 + ol { margin-top: 0.9rem; }
+.article ul { padding-inline-start: 1.3rem; margin: 0.9rem 0 0; }
+.article li + li { margin-top: 0.5rem; }
+
+/* Steps that can be ticked off, for someone working through them under pressure. */
+.steps { list-style: none; counter-reset: step; margin: 1.9rem 0 0; padding: 0; }
+.steps > li { counter-increment: step; position: relative; padding-inline-start: 3.7rem; transition: opacity 0.25s; }
+.steps > li + li { margin-top: 1.55rem; }
+.steps .tick { position: absolute; inset-inline-start: 0; top: 0; width: 2.7rem; height: 2.7rem; }
+.steps .tick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.steps .tick span { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; background: var(--mor); color: #fff; font: 700 1.35rem/1 var(--voice); transition: background 0.2s, transform 0.2s cubic-bezier(0.3, 1.6, 0.6, 1); }
+.steps .tick span::before { content: counter(step); }
+.steps .tick input:checked + span { background: var(--pista-done, #3f8a52); transform: scale(1.06); }
+.steps .tick input:checked + span::before { content: ""; width: 0.95rem; height: 0.5rem; border: solid #fff; border-width: 0 0 3px 3px; transform: rotate(-45deg) translate(1px, -1px); }
+.steps .tick input:focus-visible + span { outline: 3px solid var(--rose); outline-offset: 3px; }
+.steps > li:has(.tick input:checked) { opacity: 0.55; }
+.steps h3 { padding-top: 0.42rem; }
+.steps h3 + p { margin-top: 0.3rem; }
+
+.urgent { margin-top: 1.9rem; padding: 1.35rem 1.5rem; border-radius: 1.9rem; background: var(--rose-wash); }
+.urgent h2 { margin-top: 0; font-size: 1.4rem; }
+.urgent p { margin-top: 0.5rem; }
+.urgent .big { font: 800 clamp(1.5rem, 4.4vw, 2rem)/1.15 var(--voice); }
+.pass { margin-top: 2.4rem; }
+.sources { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: 1.02rem; color: var(--soft); }
+.sources h2 { font-size: 1.2rem; margin-top: 0; color: var(--ink); }
+.sources ul { margin-top: 0.7rem; }
+
+/* ---------------------------------------------------------------- nothing here */
+.lost { min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; }
+.lost .words { align-self: center; padding-block: 2rem; }
+.lost h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 800; }
+.lost .mascot { width: min(100%, 31rem); justify-self: center; }
+
+/* ================================================================ the squirrel, moving
+   Each part turns about a point given in the picture itself (tools/site/SiteArt.java).
+   Nothing below runs for someone who has asked their device for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .art.is-resting * { animation-play-state: paused !important; }
+
+  .art .body { animation: breathe 3.4s ease-in-out infinite; }
+  .art .sprig-1 { animation: sway 3.3s ease-in-out infinite alternate; }
+  .art .sprig-2 { animation: sway 3.9s ease-in-out -1.2s infinite alternate-reverse; }
+  .art .nose { animation: sniff 3.8s ease-in-out infinite; }
+  .art .ear-near { animation: flick 5.3s ease-in-out infinite; }
+  .art .ear-far { animation: flick 6.7s ease-in-out -2.1s infinite; }
+
+  /* All quiet. */
+  .art-quiet .squirrel { animation: hop 9s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+  .art-quiet .tail { animation: swish 4.6s ease-in-out infinite; }
+  .art-quiet .head { animation: muse 7s ease-in-out infinite; }
+  .art-quiet .arms { animation: nibble 6s ease-in-out infinite; }
+  .art-quiet .eye { animation: beam 7s ease-in-out infinite; }
+  .art-quiet .cheek { animation: glow 3.4s ease-in-out infinite; }
+  .art-quiet .cloud-1 { animation: drift 23s ease-in-out infinite alternate; }
+  .art-quiet .cloud-2 { animation: drift 31s ease-in-out -9s infinite alternate-reverse; }
+
+  /* Holding a flood: everything keeps time with the two bubbles that land square on the tail. */
+  .art-holding .squirrel { animation: brace 4s ease-in-out infinite; }
+  .art-holding .tail { animation: shelter 4s ease-in-out infinite; }
+  .art-holding .head { animation: watch 4s ease-in-out infinite; }
+  .art-holding .eye { animation: glance 4s ease-in-out infinite; }
+  .art-holding .body { animation-duration: 2.3s; }
+  .art-holding .arms { animation: fidget 2.3s ease-in-out infinite; }
+  .art-holding .ear-near { animation: startle 4s ease-in-out infinite; }
+  .art-holding .ear-far { animation: startle 4s ease-in-out 0.06s infinite; }
+  .art-holding .settled { animation: jostle 3.1s ease-in-out infinite; }
+  .art-holding .settled-2 { animation-duration: 2.6s; animation-delay: -0.9s; }
+  .art-holding .settled-3 { animation-duration: 3.6s; animation-delay: -1.7s; }
+  .art-holding .settled-4 { animation-duration: 2.9s; animation-delay: -0.4s; }
+  .art-holding .settled-5 { animation-duration: 3.4s; animation-delay: -2.2s; }
+  .art-holding .drop { animation: fall var(--t) linear var(--d) infinite both; }
+  .art-holding .drop.on-tail { animation-name: fall-on-tail; }
+  .art-holding .bonk-a { animation-duration: 4s; animation-delay: 0s; }
+  .art-holding .bonk-b { animation-duration: 4s; animation-delay: -1.8s; }
+
+  /* Paused, with tea. */
+  .art-paused .tail { animation: wag 3.8s ease-in-out infinite; }
+  .art-paused .tea { animation: sip 6.5s ease-in-out infinite; }
+  .art-paused .head { animation: savour 6.5s ease-in-out infinite; }
+  .art-paused .eye { animation: beam 6.5s ease-in-out infinite; }
+  .art-paused .steam { animation: steam 2.6s ease-out infinite; }
+  .art-paused .steam-2 { animation-delay: -1.3s; }
+
+  /* Asleep. */
+  .art-asleep .back { animation: slumber 4.4s ease-in-out infinite; }
+  .art-asleep .blanket { animation: slumber 4.4s ease-in-out 0.25s infinite; }
+  .art-asleep .head { animation: doze 4.4s ease-in-out infinite; }
+  .art-asleep .ear-near { animation: flick 7.1s ease-in-out infinite; }
+  .art-asleep .zed { animation: zed 4.4s ease-out infinite both; }
+  .art-asleep .zed-2 { animation-delay: 1.5s; }
+  .art-asleep .moon { animation: rock 9s ease-in-out infinite alternate; }
+  .art-asleep .star { transform-box: fill-box; transform-origin: center; animation: twinkle 2.7s ease-in-out infinite alternate; }
+  .art-asleep .star-2 { animation-duration: 3.4s; animation-delay: -1s; }
+  .art-asleep .star-3 { animation-duration: 2.2s; animation-delay: -0.6s; }
+  .art-asleep .shooting { animation: shooting 9s ease-in infinite; }
+
+  /* Looking for something that is not there. */
+  .art-looking .tail { animation: swish 4.6s ease-in-out infinite; }
+  .art-looking .head { animation: crane 3.6s ease-in-out infinite; }
+  .art-looking .eye { animation: blink 4.4s linear infinite; }
+  .art-looking .dot { transform-box: fill-box; transform-origin: center; animation: dot 1.5s ease-in-out infinite; }
+  .art-looking .dot-2 { animation-delay: 0.22s; }
+  .art-looking .dot-3 { animation-delay: 0.44s; }
+}
+
+/* On a narrow screen the bubbles further out would only fall off the edge. */
+/* There the bubbles also start inside the picture, so none of them crosses the words above it. */
+@media (max-width: 52rem) { .art .wide-only { display: none; } .art-holding { --from: -66px; } }
+.art-asleep .shooting { opacity: 0; }
+
+/* Where the falling bubbles sit when nothing moves. */
+.art-holding .drop { transform: translate(var(--x), var(--rest)) rotate(var(--r)) scale(var(--s)); opacity: var(--o); }
+
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.024); } }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes sniff { 0%, 62%, 78%, 100% { transform: translate(0, 0); } 66%, 74% { transform: translate(0.9px, -0.5px); } 70% { transform: translate(0, 0.3px); } }
+@keyframes flick { 0%, 60%, 74%, 100% { transform: rotate(0); } 63% { transform: rotate(-15deg); } 66% { transform: rotate(5deg); } 69% { transform: rotate(-9deg); } 72% { transform: rotate(2deg); } }
+@keyframes hop {
+  0%, 86%, 100% { transform: translateY(0) scale(1, 1); }
+  88% { transform: translateY(0) scale(1.04, 0.95); }
+  91% { transform: translateY(-9px) scale(0.98, 1.03); }
+  94% { transform: translateY(0) scale(1.03, 0.96); }
+  97% { transform: translateY(-2px) scale(1, 1); }
+}
+@keyframes swish {
+  0%, 100% { transform: rotate(-2.5deg) skewX(-1.5deg); }
+  34% { transform: rotate(3deg) skewX(2deg); }
+  50% { transform: rotate(1deg) skewX(0.5deg); }
+  62% { transform: rotate(5deg) skewX(3deg); }
+  78% { transform: rotate(-1deg) skewX(-1deg); }
+}
+@keyframes muse {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  18% { transform: rotate(-1.5deg) translateY(-1.2px); }
+  36% { transform: rotate(0) translateY(0); }
+  56%, 66% { transform: rotate(5deg) translateY(0.4px); }
+  76% { transform: rotate(-2.5deg) translateY(-0.6px); }
+  86% { transform: rotate(0) translateY(0); }
+}
+@keyframes nibble {
+  0%, 16%, 46%, 100% { transform: rotate(0); }
+  20%, 28%, 36%, 44% { transform: rotate(-6deg) translateY(-1px); }
+  24%, 32%, 40% { transform: rotate(3deg); }
+}
+@keyframes beam { 0%, 50%, 70%, 100% { transform: scale(1, 1); } 56%, 64% { transform: scale(1.12, 0.7); } }
+@keyframes glow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.16); opacity: 0.8; } }
+@keyframes drift { from { transform: translateX(-20px); } to { transform: translateX(24px); } }
+
+@keyframes shelter {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  12% { transform: rotate(-0.7deg) translateY(-1px); }
+  25% { transform: rotate(2.6deg) translateY(2.5px); }
+  31% { transform: rotate(-1deg) translateY(-0.8px); }
+  38% { transform: rotate(0.4deg) translateY(0); }
+  56% { transform: rotate(-0.7deg) translateY(-1px); }
+  70% { transform: rotate(2.6deg) translateY(2.5px); }
+  76% { transform: rotate(-1deg) translateY(-0.8px); }
+  84% { transform: rotate(0.4deg) translateY(0); }
+}
+@keyframes brace {
+  0%, 20%, 34%, 64%, 80%, 100% { transform: scale(1, 1); }
+  25%, 70% { transform: scale(1.018, 0.972); }
+  29%, 74% { transform: scale(0.994, 1.008); }
+}
+@keyframes watch {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  10%, 20% { transform: rotate(-6deg) translateY(-0.6px); }
+  25% { transform: rotate(3deg) translateY(3px); }
+  33% { transform: rotate(0) translateY(0); }
+  44% { transform: rotate(2.5deg) translateY(0); }
+  56%, 66% { transform: rotate(-6deg) translateY(-0.6px); }
+  70% { transform: rotate(3deg) translateY(3px); }
+  79% { transform: rotate(0) translateY(0); }
+}
+@keyframes glance {
+  0%, 100% { transform: translate(0, 0) scale(1, 1); }
+  10%, 21% { transform: translate(0.9px, -2.1px) scale(1, 1); }
+  25% { transform: translate(0, 0) scale(1.1, 0.12); }
+  31% { transform: translate(0, 0) scale(1, 1); }
+  40%, 48% { transform: translate(-1.8px, 0.5px) scale(1, 1); }
+  52% { transform: translate(1.5px, 0.2px) scale(1, 1); }
+  57%, 66% { transform: translate(0.9px, -2.1px) scale(1, 1); }
+  70% { transform: translate(0, 0) scale(1.1, 0.12); }
+  76% { transform: translate(0, 0) scale(1, 1); }
+}
+@keyframes startle { 0%, 22%, 36%, 67%, 81%, 100% { transform: rotate(0); } 26%, 71% { transform: rotate(-16deg); } 30%, 75% { transform: rotate(6deg); } 33%, 78% { transform: rotate(-4deg); } }
+@keyframes fidget { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-4deg) translateY(-0.8px); } 60% { transform: rotate(2.5deg); } }
+@keyframes jostle { 0%, 100% { transform: rotate(0) translateY(0); } 30% { transform: rotate(-4deg) translateY(-1.4px); } 55% { transform: rotate(3deg) translateY(0); } 75% { transform: rotate(-1.5deg) translateY(-0.6px); } }
+
+/* A bubble falls, squashes where it lands, and is gone. */
+@keyframes fall {
+  0% { transform: translate(var(--x), var(--from, -235px)) rotate(var(--r)) scale(var(--s)); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0.05, 0.85, 0.6); }
+  9% { opacity: var(--o); }
+  80% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s)); opacity: var(--o); animation-timing-function: ease-out; }
+  84% { transform: translate(var(--x), calc(var(--y) + 3px)) rotate(var(--r)) scale(calc(var(--s) * 1.16), calc(var(--s) * 0.78)); opacity: var(--o); }
+  90% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s)); opacity: var(--o); }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s)); opacity: 0; }
+}
+/* One that lands on the tail squashes there, then slides off the side it landed on. */
+@keyframes fall-on-tail {
+  0% { transform: translate(var(--x), var(--from, -235px)) rotate(var(--r)) scale(var(--s)); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0.05, 0.85, 0.6); }
+  9% { opacity: var(--o); }
+  70% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--s)); opacity: var(--o); animation-timing-function: ease-out; }
+  74% { transform: translate(var(--x), calc(var(--y) + 2.5px)) rotate(var(--r)) scale(calc(var(--s) * 1.18), calc(var(--s) * 0.76)); opacity: var(--o); animation-timing-function: cubic-bezier(0.4, 0, 0.9, 0.6); }
+  100% { transform: translate(calc(var(--x) + var(--bx)), calc(var(--y) + var(--by))) rotate(var(--spin)) scale(var(--s)); opacity: 0; }
+}
+
+@keyframes wag { 0%, 100% { transform: rotate(0) skewX(0); } 40% { transform: rotate(-3deg) skewX(-2deg); } 70% { transform: rotate(1.5deg) skewX(1deg); } }
+@keyframes sip {
+  0%, 26%, 66%, 100% { transform: translate(0, 0) rotate(0); }
+  36%, 50% { transform: translate(-4px, -10px) rotate(-11deg); }
+  58% { transform: translate(1px, 1px) rotate(2deg); }
+}
+@keyframes savour {
+  0%, 24%, 78%, 100% { transform: rotate(0); }
+  36%, 50% { transform: rotate(8deg) translateY(1px); }
+  60%, 68% { transform: rotate(-5deg) translateY(-1px); }
+}
+@keyframes steam { 0% { transform: translateY(4px); opacity: 0; } 30% { opacity: 0.75; } 100% { transform: translateY(-11px); opacity: 0; } }
+
+@keyframes slumber { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 1.05); } }
+@keyframes doze { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.4px) rotate(-1.2deg); } }
+@keyframes zed {
+  0% { transform: translate(-4px, 8px) scale(0.5); opacity: 0; }
+  20% { opacity: 0.95; }
+  75% { transform: translate(6px, -12px) scale(1.05); opacity: 0.95; }
+  100% { transform: translate(11px, -22px) scale(1.15); opacity: 0; }
+}
+@keyframes rock { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes shooting {
+  0%, 62% { transform: translate(0, 0); opacity: 0; }
+  64% { opacity: 1; }
+  72% { transform: translate(150px, 55px); opacity: 0; }
+  100% { transform: translate(150px, 55px); opacity: 0; }
+}
+@keyframes twinkle { from { transform: scale(0.6); opacity: 0.35; } to { transform: scale(1.5); opacity: 1; } }
+
+@keyframes crane { 0%, 100% { transform: rotate(0); } 45%, 60% { transform: rotate(-5deg) translateY(-0.8px); } }
+@keyframes blink { 0%, 91%, 100% { transform: scale(1, 1); } 95% { transform: scale(1.1, 0.1); } }
+@keyframes dot { 0%, 100% { transform: scale(0.75); opacity: 0.3; } 35% { transform: scale(1.25); opacity: 1; } 70% { transform: scale(0.85); opacity: 0.45; } }

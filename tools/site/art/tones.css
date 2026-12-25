@@ -1,0 +1,13 @@
+/* Written by tools/site/SiteArt.java from Mascot.java. Do not edit. */
+.field-quiet { --field: #cde8c3; --hill: #b5dba9; --leaf: #63ab6b; --leaf-shade: #3f8a52; --sky: rgba(255,255,255,0.60); --detail: rgba(51,34,43,0.60); }
+.field-holding { --field: #0f5a5c; --hill: #0b4a4d; --leaf: #2e8a82; --leaf-shade: #1f746e; --sky: rgba(255,255,255,0.60); --detail: rgba(51,34,43,0.60); }
+.field-paused { --field: #f6e2b8; --hill: #ebd09a; --leaf: #c4a650; --leaf-shade: #a58a3c; --sky: rgba(255,255,255,0.60); --detail: rgba(51,34,43,0.60); }
+.field-asleep { --field: #e6e0e4; --hill: #d6ced4; --leaf: #bdb3bb; --leaf-shade: #a89da6; --sky: rgba(255,255,255,0.60); --detail: rgba(51,34,43,0.60); }
+.field-looking { --field: #d4e6f3; --hill: #bbd6ea; --leaf: #86b4d6; --leaf-shade: #6598bf; --sky: rgba(255,255,255,0.60); --detail: rgba(51,34,43,0.60); }
+@media (prefers-color-scheme: dark) {
+  .field-quiet { --field: #27432f; --hill: #1f3827; --leaf: #5e9a62; --leaf-shade: #3e7a4b; --sky: rgba(255,255,255,0.20); --detail: rgba(255,255,255,0.70); }
+  .field-holding { --field: #11686a; --hill: #0c5557; --leaf: #2e8a82; --leaf-shade: #1f746e; --sky: rgba(255,255,255,0.20); --detail: rgba(255,255,255,0.70); }
+  .field-paused { --field: #4b3b22; --hill: #3e301b; --leaf: #8a7434; --leaf-shade: #6e5c28; --sky: rgba(255,255,255,0.20); --detail: rgba(255,255,255,0.70); }
+  .field-asleep { --field: #2c2631; --hill: #241f29; --leaf: #4a4250; --leaf-shade: #3d3643; --sky: rgba(255,255,255,0.20); --detail: rgba(255,255,255,0.70); }
+  .field-looking { --field: #213649; --hill: #1b2d3e; --leaf: #3f6a8c; --leaf-shade: #33587a; --sky: rgba(255,255,255,0.20); --detail: rgba(255,255,255,0.70); }
+}

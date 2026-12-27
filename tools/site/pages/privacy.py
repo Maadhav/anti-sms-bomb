@@ -39,6 +39,7 @@ PAGE = {
 
 <h2>Links that leave this site</h2>
 <p>The Google Play, GitHub and WhatsApp buttons take you to those services, which have their own policies. The Google Play link carries a short tag saying you came from this website, so that installs from here can be told from installs from elsewhere.</p>
+<p>The links on <a href="/sms-bomber-protect-list/">the protect lists page</a> go to websites that offer SMS bombing tools. They open in a new tab and are set not to tell those websites which page you came from. Anything you type there goes to that website, not to this one.</p>
 
 <h2>Who to ask</h2>
 <p>Questions about this page: <a href="mailto:info@codedecoders.io">info@codedecoders.io</a>, or open an issue on <a href="[[REPO]]">GitHub</a>. For what to do in a flood, see <a href="/otp-flood-what-to-do/">what to do right now</a>; for the app's own answers, see <a href="/faq/">questions and answers</a>.</p>

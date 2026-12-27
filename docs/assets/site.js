@@ -8,7 +8,9 @@ document.addEventListener('click', function (event) {
 var link = event.target && event.target.closest ? event.target.closest('a[href]') : null;
 if (!link) return;
 var to = link.getAttribute('href') || '';
-if (to.indexOf('play.google.com/store/apps/details?id=io.codedecoders.antismsbomb') >= 0) {
+if (link.hasAttribute('data-protect')) {
+track('protect_form_opened', { list: link.getAttribute('data-protect'), page: here, from_app: /[?&]utm_source=app(&|$)/.test(window.location.search) });
+} else if (to.indexOf('play.google.com/store/apps/details?id=io.codedecoders.antismsbomb') >= 0) {
 var placed = /utm_medium(?:%3D|=)([a-z0-9-]+)/i.exec(to);
 track('play_click', { placement: placed ? placed[1] : 'unknown', page: here });
 } else if (to.indexOf('https://github.com/Maadhav/anti-sms-bomb') === 0) {

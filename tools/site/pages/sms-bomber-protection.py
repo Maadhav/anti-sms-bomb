@@ -31,8 +31,9 @@ PAGE = {
 <p><strong>Verdict: works for the noise, at a cost.</strong> The phone goes quiet, and so does everything else: the call from your family, the alert from your bank. You also have to remember to switch it back. Do not go further and turn the phone off. One Indian cyber-safety writer warns: "Do not switch your phone off or put it in Airplane Mode. Criminals often benefit when victims become unreachable."</p>
 
 <h2>"Protect my number" forms on SMS bomber sites</h2>
-<p><strong>Verdict: do not use them.</strong> Some websites that offer bombing tools also offer to "protect" a number if you type it in. India's telecom department gives one line of advice on this: "Don't share your number on unknown websites."</p>
+<p><strong>Verdict: a poor trade for most people.</strong> Some websites that offer bombing tools also offer to "protect" a number if you type it in. Each list covers only that site's own tool, and joining means handing the site your number. India's telecom department gives one line of advice on this: "Don't share your number on unknown websites."</p>
 <p>There is a reason. Cyble found that web-based bombing services run a data-collection model in which "users’ phone numbers are systematically harvested for secondary exploitation". A protection form on the same kind of site is one more box asking for your number.</p>
+<p>If you know which site is being used on you and decide to join its list anyway, <a href="/sms-bomber-protect-list/">the protect lists page</a> has the ten forms we found, what each asks for, and five rules for doing it carefully.</p>
 
 <h2>Reporting it</h2>
 <p><strong>Verdict: worth doing, will not stop this flood.</strong> In India you can report suspected fraud messages and calls on Chakshu, on the Sanchar Saathi portal. The department is open about what happens next: "Rather than acting on individual report, DoT uses the crowd sourced data to carry out analysis and to zero down on misuse of telecom resources." Report it so that it is counted. <a href="/report-sms-bombing-india/">How to report it in India</a> has both routes.</p>
@@ -63,7 +64,7 @@ PAGE = {
         ('Is there an anti SMS bomber app that blocks the messages?',
          'No app can stop the messages being sent or delivered. Anti SMS Bomb is an Android app that switches notification sound off and clears the OTP alerts while a flood lasts. The first few codes still ring and every message stays in your inbox.'),
         ('Do the protection lists on SMS bomber websites work?',
-         'Do not type your number into them. The telecom department advises against sharing your number on unknown websites, and researchers have found that bombing websites harvest the numbers entered into them.'),
+         'At best against the one tool on the website that keeps the list, and joining means giving that website your number. The telecom department advises against sharing your number on unknown websites, and researchers have found that bombing websites harvest the numbers entered into them. If you decide to join one anyway, the protect lists page on this site shows how to do it carefully.'),
         ('Should I change my number after being SMS bombed?',
          'Only as a last resort. It helps until the person doing it learns the new number, and you have to update every account linked to the old one.'),
     ],

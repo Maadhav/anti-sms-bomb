@@ -138,7 +138,8 @@ build write `assets/count.js`, which loads PostHog after the page has finished l
 cookieless mode: no cookies, no browser storage, session recording and surveys off, Do Not Track
 respected. `site.js` sends named events (`play_click`, `source_click`, `help_click`,
 `practice_started`, `practice_finished`, `send_button_search_started`,
-`send_button_search_finished`, `step_ticked`, `whatsapp_share`, `faq_opened`). Without that file
+`send_button_search_finished`, `step_ticked`, `whatsapp_share`, `faq_opened`,
+`protect_form_opened`). Without that file
 the site loads nothing from other websites. Whatever the site says about itself in the footer and
 on `/privacy/` must match what `count.js` really does. This is the website only: the app itself
 still has no internet permission and no analytics.
@@ -148,6 +149,12 @@ quotations are word for word; each page carries a "last checked" date; never pro
 stops, blocks or prevents a flood; safety advice (never share a code, check the bank, 1930 and
 cybercrime.gov.in in India) comes before the app. No em dashes in site copy (the build refuses
 them). The site has no framework.
+
+`/sms-bomber-protect-list/` is the one page that links to websites offering bombing tools, at the
+owner's decision of 2026-12-27: only to their "protect my number" forms, never to a tool, with
+`rel="nofollow noopener noreferrer"`. The app's Protect lists screen opens this page in the
+person's browser, so the list can change without an app release and the app stays offline. Forms
+are read, never submitted to, and no bombing tool is run to test a list.
 
 ## Reference devices
 

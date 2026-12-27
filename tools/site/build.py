@@ -43,7 +43,7 @@ KINDS = {
 }
 REQUIRED = ['path', 'title', 'description', 'h1', 'lede', 'kind', 'nav', 'summary', 'body', 'sources', 'checked']
 # The front page links every content page; these come first, in this order (what people look for most).
-FRONT_FIRST = ['otp-flood-what-to-do/', 'sms-bomber-protection/', 'otp-not-requested/', 'silence-otp-flood-android/',
+FRONT_FIRST = ['otp-flood-what-to-do/', 'sms-bomber-protection/', 'sms-bomber-protect-list/', 'otp-not-requested/', 'silence-otp-flood-android/',
                'what-is-sms-bombing/', 'otp-flood-or-fraud/', 'report-sms-bombing-india/', 'jio-airtel-vi-otp-flood/',
                'sms-bombing-iphone/', 'call-bombing/', 'how-it-works/', 'sms-bomber/']
 

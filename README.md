@@ -57,6 +57,17 @@ practice flood in your browser at [antismsbomb.xyz](https://antismsbomb.xyz/).
 - Empty the inbox. Google Messages can do that itself: Messages settings, Message organisation,
   "Auto-delete OTPs after 24 hours".
 
+## Protect lists
+
+Some websites that offer SMS bombing tools keep a list of numbers their own tool refuses. People
+ask for these lists more than for anything else, so the app has a **Protect lists** screen (on Home,
+and after a flood). It says what joining one covers (that website's tool only) and costs (your
+number goes to a website that offers bombing, and several say it can never be removed), asks you to
+confirm you understand, and then opens
+[the page that lists the forms](https://antismsbomb.xyz/sms-bomber-protect-list/) in your browser,
+drawn over the app. You fill the forms in yourself. The list lives on the website so that it can
+change without an app update, and so that the app stays offline: it never sees your number.
+
 ## How it sees messages
 
 | Input | Needs | Gives |
@@ -83,6 +94,8 @@ With SMS access it reads the text itself and the normal thresholds apply.
 - The one thing that can reach the developer is a report you send yourself. After a flood the app
   can open your email app with that flood's numbers (how many OTPs, how fast, your phone model and
   settings; never message text, codes or sender names). You read it before it goes.
+- The Protect lists screen opens a page of the app's website in your browser. That is the
+  browser going online, not the app; what you type into a form there goes to that form's website.
 - No ads, no analytics, no account, no third-party libraries. The APK is about 460 KB.
 
 The full policy is in [`store/privacy-policy.html`](store/privacy-policy.html).

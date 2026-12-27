@@ -84,6 +84,10 @@ final class FloodScreen extends Screen {
      * Everyone is offered all three, whether or not the app did well.
      */
     private void after(LinearLayout page, Store.Flood flood) {
+        LinearLayout next = ui.panel();
+        ui.rows(next, ui.navRow(host.getString(R.string.protect_row), host.getString(R.string.protect_row_sub), null,
+                () -> host.open(MainActivity.PROTECT, 0)));
+        ui.add(page, next, 22);
         section(page, R.string.after_title);
         TextView why = ui.body(host.getString(R.string.after_body), p.soft);
         why.setPaddingRelative(ui.dp(4), 0, ui.dp(4), 0);

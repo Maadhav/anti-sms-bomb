@@ -101,7 +101,11 @@ tools/dev.sh build|shot FILE|texts|send ACTION [extras]|state
   the app for; "I want to send a flood" leads to `DetourScreen`, a deliberately slow minute that ends
   by saying the app cannot send anything (timing in `core/Detour`). People who update, or who have
   already granted notification access, are never asked. A finished flood's screen offers a rating
-  (Play build) or a GitHub star (full build), sharing, and the emailed report. All text is in
+  (Play build) or a GitHub star (full build), sharing, and the emailed report. `ProtectScreen`
+  (from Home and from a finished flood) explains bombing websites' "protect my number" lists, asks
+  for an "I understand", and opens the website's page of those forms in the browser as a custom
+  tab (`MainActivity.openProtectLists`); the app holds no list of such sites and never asks for a
+  phone number. All text is in
   `res/values/strings.xml`; the Play build's wording overrides are in
   `app/src/play/res/values/strings.xml` and must be kept in step when those strings change.
 

@@ -1,0 +1,1 @@
+• New: Protect lists. Some websites that offer SMS bombing tools keep a list of numbers their own tool refuses. The app now explains what joining one covers and costs, and opens the page of those forms in your browser. You fill them in yourself; the app still has no internet access and never sees your number.

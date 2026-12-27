@@ -30,7 +30,7 @@ public final class MainActivity extends Activity implements Guard.Listener {
     static final String EXTRA_OPEN = "open";
     /** Values for {@link #EXTRA_OPEN}; any positive value is the id of a flood to show. */
     static final long FLOOD_CURRENT = -1, PRACTICE_SCREEN = -2;
-    static final int HOME = 0, FLOOD = 1, HISTORY = 2, SETTINGS = 3, ABOUT = 4, PRACTICE = 5, WELCOME = 6, DETOUR = 7;
+    static final int HOME = 0, FLOOD = 1, HISTORY = 2, SETTINGS = 3, ABOUT = 4, PRACTICE = 5, WELCOME = 6, DETOUR = 7, PROTECT = 8;
 
     private static final int ASK_NOTIFICATIONS = 31, ASK_SMS = 32;
     private static final long REFRESH_MS = 5000;
@@ -344,6 +344,7 @@ public final class MainActivity extends Activity implements Guard.Listener {
             case SETTINGS: return new SettingsScreen(this);
             case ABOUT: return new AboutScreen(this);
             case PRACTICE: return new PracticeScreen(this);
+            case PROTECT: return new ProtectScreen(this);
             default: return new HomeScreen(this);
         }
     }
@@ -434,6 +435,22 @@ public final class MainActivity extends Activity implements Guard.Listener {
         Intent store = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + getPackageName())).setPackage("com.android.vending");
         if (!start(store) && !start(new Intent(Intent.ACTION_VIEW, Uri.parse(playLink("rate")))))
             Toast.makeText(this, R.string.cannot_open_link, Toast.LENGTH_SHORT).show();
+    }
+
+    /**
+     * Opens the website's page of "protect my number" forms. The browser draws it over the app
+     * (a custom tab) where it can, so closing it lands back here; a browser that cannot simply opens
+     * the page. Either way the request is the browser's: the app has no internet access.
+     */
+    void openProtectLists() {
+        Intent view = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.protect_lists_url)));
+        // The extras of the custom-tabs protocol, given by name because the app carries no libraries.
+        Bundle tab = new Bundle();
+        tab.putBinder("android.support.customtabs.extra.SESSION", null);
+        view.putExtras(tab);
+        view.putExtra("android.support.customtabs.extra.TOOLBAR_COLOR", ui().p.ground);
+        view.putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 1);
+        if (!start(view)) Toast.makeText(this, R.string.cannot_open_link, Toast.LENGTH_SHORT).show();
     }
 
     void openSource() {

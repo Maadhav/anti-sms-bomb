@@ -74,6 +74,7 @@ final class HomeScreen extends Screen {
         page.addView(shelf);
         if (state != State.SETUP) remainingSetup(shelf);
         lastFlood(shelf, now);
+        protectLists(shelf);
         shortcuts(shelf);
         return page;
     }
@@ -247,6 +248,18 @@ final class HomeScreen extends Screen {
             ui.rows(panel, ui.navRow(host.getString(R.string.all_floods), null, String.valueOf(count),
                     () -> host.open(MainActivity.HISTORY, 0)));
         }
+        ui.add(shelf, panel, 10);
+    }
+
+    // ------------------------------------------------------------------ protect lists
+
+    /** The way to the lists some bombing websites keep of numbers their own tool refuses. */
+    private void protectLists(LinearLayout shelf) {
+        named(shelf, R.string.protect_home_h);
+        LinearLayout panel = ui.panel();
+        ui.rows(panel, ui.navRow(ui.badge(R.drawable.ic_shield, p.night ? 0xFF1F5653 : 0xFFCDEBE6, p.ink, 44),
+                host.getString(R.string.protect_row), host.getString(R.string.protect_row_sub), null,
+                () -> host.open(MainActivity.PROTECT, 0)));
         ui.add(shelf, panel, 10);
     }
 

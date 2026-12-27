@@ -1,3 +1,1 @@
-• New: after a flood you can rate the app, send it to a friend, or email the flood's numbers to help improve detection. The report is yours to read and send; the app still has no internet access.
-• New: a first screen that asks what brings you here, so the app starts in the right place.
-• Source code link under "How it works".
+• New: Protect lists. Some websites that offer SMS bombing tools keep a list of numbers their own tool refuses. The app now explains what joining one covers and costs, and opens the page of those forms in your browser. You fill them in yourself; the app still has no internet access and never sees your number.

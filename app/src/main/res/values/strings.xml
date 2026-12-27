@@ -288,4 +288,22 @@
     <string name="n_stop">Stop and pause</string>
     <string name="n_over_title">OTP flood over</string>
     <string name="n_over_text">%1$s %2$s. Tap to review.</string>
+
+    <!-- Protect lists: the forms some bombing websites keep. The list itself is on the website. -->
+    <string name="protect_home_h">Before the next one</string>
+    <string name="protect_row">Protect lists</string>
+    <string name="protect_row_sub">Ask bombing websites to leave your number alone.</string>
+    <string name="protect_title">Protect lists</string>
+    <string name="protect_intro">Some websites that offer SMS bombing tools keep a list of numbers their own tool will not send to. You can add your number to those lists yourself, free.</string>
+    <string name="protect_covers_h">What a list covers</string>
+    <string name="protect_covers">Only that website\'s own tool. Other tools ignore it, and nobody can promise the website keeps its word.</string>
+    <string name="protect_costs_h">What it costs</string>
+    <string name="protect_costs">Your number goes to a website that offers bombing. Several say it can never be removed.</string>
+    <string name="protect_care_h">The careful way</string>
+    <string name="protect_care">Type your number and nothing else. Never enter a code, never pay, never give your name and never install what they offer.</string>
+    <string name="protect_agree">I understand</string>
+    <string name="protect_agree_sub">My number goes to those websites, not to this app.</string>
+    <string name="protect_open">Open the lists</string>
+    <string name="protect_offline">The lists open in your browser, over this app. Anti SMS Bomb still has no internet access and never sees your number.</string>
+    <string name="protect_lists_url" translatable="false">https://antismsbomb.xyz/sms-bomber-protect-list/?utm_source=app&amp;utm_medium=protect-lists</string>
 </resources>

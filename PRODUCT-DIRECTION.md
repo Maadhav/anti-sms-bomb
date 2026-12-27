@@ -96,6 +96,12 @@ input, not a rewrite. It should only ship as a complete messaging app.
    Play App Signing holds the release key; the upload key is kept outside the repository.
 3. **Source.** Published under GPL-3.0-or-later.
 4. **Languages.** English only for now. All interface text is in `res/values/strings.xml`.
+5. **Protect lists (1.0.2, 27 December 2026).** The owner's decision, after it was the most asked
+   for thing when the app was shown on Reddit. Bombing websites' "protect my number" forms cannot
+   be filled in automatically (several sit behind a CAPTCHA) and the app has no internet
+   permission, so the app explains the trade, asks for an "I understand", and opens the website's
+   page of forms in the person's browser as a custom tab. The list of forms is kept on the website
+   only. The app never asks for, stores or sends a phone number.
 
 ## Decisions still open
 

@@ -1,9 +1,9 @@
-Anti SMS Bomb 1.0.2 (version code 12): BUILT AND SEEN ON AN EMULATOR, NOT YET RELEASED
+Anti SMS Bomb 1.0.2 (version code 12): SEEN ON AN EMULATOR, SENT TO GOOGLE PLAY 27 DEC 2026
 Last updated 27 December 2026.
 
-  What is built Play bundle  SHA-256 0ba6e30735b7faf6bf8b294f9cf5d01074b6b9a33c231cb523da45f3d187e40c
-                Full APK     SHA-256 7cef2f0738a8f6a6afceedc0964ab7dff76b98739ebf682edb950b9884595af4
-                Not uploaded anywhere yet. No internet permission in either build (permissions read
+  What is built Play bundle  SHA-256 84188474458fbfeb37a687ef20f32093317f469f0c2831caa52d643b2927f11b
+                Full APK     SHA-256 1399cbca6b04a65af3dcb144acd87ab4593652a38265ae782c1d868397038a3a
+                No internet permission in either build (permissions read
                 from both merged manifests): the Play build asks for notifications and wake lock,
                 the full build for those and SMS receiving.
   What changed  A Protect lists screen (ProtectScreen), reached from Home ("Before the next one")
@@ -22,6 +22,10 @@ Last updated 27 December 2026.
                 - A finished flood (seven synthetic texts through the debug hook) shows the row
                   above "How did it go?".
                 No number was typed into any form and no bombing tool was run.
+                After that run one sentence was added to the caption under the button (the link
+                says it was opened from the app). The rebuilt debug build was opened on the
+                emulator again and the screen still fits; the release files above are from
+                that source. The Play build's unit tests and lint were run by Gradle (0 errors).
   Not checked   A real phone. The Play build on any device (it differs from the build that was run
                 only by the missing SMS permission and receiver and four reworded strings). A phone
                 whose default browser has no custom tabs (the page should then open in that browser

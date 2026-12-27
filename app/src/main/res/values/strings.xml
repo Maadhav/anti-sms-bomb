@@ -304,6 +304,6 @@
     <string name="protect_agree">I understand</string>
     <string name="protect_agree_sub">My number goes to those websites, not to this app.</string>
     <string name="protect_open">Open the lists</string>
-    <string name="protect_offline">The lists open in your browser, over this app. Anti SMS Bomb still has no internet access and never sees your number.</string>
+    <string name="protect_offline">The lists open in your browser, over this app. The link says it was opened from this app, so the website can count visits. The app passes on nothing else, has no internet access and never sees your number.</string>
     <string name="protect_lists_url" translatable="false">https://antismsbomb.xyz/sms-bomber-protect-list/?utm_source=app&amp;utm_medium=protect-lists</string>
 </resources>

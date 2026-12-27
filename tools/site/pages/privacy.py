@@ -28,7 +28,7 @@ PAGE = {
   <li>No cookies and nothing kept in your browser. The counting tool is set to a mode that, in its maker's words, "never stores PostHog data in cookies or local/session storage".</li>
   <li>No internet address. The tool is set to discard it, and in this mode an event loses it before anything else is done with it, so your location is not worked out from it either.</li>
   <li>No recording of your screen or of what you type. That feature is switched off, and the site has no text boxes.</li>
-  <li>Nothing from the app. The app cannot go online, so the website never learns whether you installed it, opened it or were ever flooded.</li>
+  <li>Almost nothing from the app. The app cannot go online, so the website never learns whether you installed it or were ever flooded. There is one exception: if you open <a href="/sms-bomber-protect-list/">the protect lists page</a> from the Protect lists screen in the app, the link carries a tag saying so, and that visit is counted as coming from the app.</li>
 </ul>
 
 <h2>How visitors are counted without cookies</h2>
@@ -51,5 +51,5 @@ PAGE = {
         ('This site: the counting script', 'https://antismsbomb.xyz/assets/count.js',
          'The settings in use: no cookies or browser storage, screen recording off, surveys off, Do Not Track respected.'),
     ],
-    'checked': '25 December 2026',
+    'checked': '27 December 2026',
 }

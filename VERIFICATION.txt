@@ -1,3 +1,33 @@
+Anti SMS Bomb 1.0.2 (version code 12): BUILT AND SEEN ON AN EMULATOR, NOT YET RELEASED
+Last updated 27 December 2026.
+
+  What is built Play bundle  SHA-256 0ba6e30735b7faf6bf8b294f9cf5d01074b6b9a33c231cb523da45f3d187e40c
+                Full APK     SHA-256 7cef2f0738a8f6a6afceedc0964ab7dff76b98739ebf682edb950b9884595af4
+                Not uploaded anywhere yet. No internet permission in either build (permissions read
+                from both merged manifests): the Play build asks for notifications and wake lock,
+                the full build for those and SMS receiving.
+  What changed  A Protect lists screen (ProtectScreen), reached from Home ("Before the next one")
+                and from a finished flood. It explains bombing websites' "protect my number" lists,
+                asks for an "I understand", and opens https://antismsbomb.xyz/sms-bomber-protect-list/
+                in the browser as a custom tab. Detection code is untouched.
+  Checked       60 of 60 unit tests; Android lint 0 errors, 7 warnings, none of them new; Gradle
+                builds of the Play bundle and the full release; the full debug build.
+                On the Android 16 emulator (Google APIs image, Chrome as the browser), full debug
+                build, light and dark:
+                - Home shows the Protect lists row and still fits one screen with no flood recorded.
+                - The screen opens; "Open the lists" is disabled until "I understand" is switched on.
+                - The button opens the page as a custom tab in the app's own task, with the app's
+                  background colour on the toolbar; a form link opens inside the same tab; Back
+                  returns to the page; the tab's close control returns to the Protect lists screen.
+                - A finished flood (seven synthetic texts through the debug hook) shows the row
+                  above "How did it go?".
+                No number was typed into any form and no bombing tool was run.
+  Not checked   A real phone. The Play build on any device (it differs from the build that was run
+                only by the missing SMS permission and receiver and four reworded strings). A phone
+                whose default browser has no custom tabs (the page should then open in that browser
+                in the ordinary way). Android 8 to 15. Screen readers.
+
+==========================================================================================
 Anti SMS Bomb 1.0.1 (version code 11): RELEASED WITHOUT BEING RUN ON ANY DEVICE
 Last updated 25 December 2026.
 
